@@ -229,7 +229,7 @@ $("calcND").addEventListener("click",()=>{const t=Number($("ndBase").value)*Math
 $("calcDOF").addEventListener("click",()=>{
 const f=Number($("dofF").value),n=Number($("dofA").value),d=Number($("dofD").value)*1000,c=.03;
 if(!(f>0&&n>0&&d>f)){ $("dofResult").innerHTML="<strong>Провери стойностите</strong><p>Разстоянието трябва да е по-голямо от фокусното разстояние.</p>";return;}
-const H=f*f/(n*c)+f,near=H*d/(H+(d-f)),far=H*d/(H-(d-f)),fmt=x=>(x/1000).toFixed(2)+" m";
+const H=f*f/(n*c)+f,near=H*d/(H+(d-f)),farDen=H-(d-f),far=farDen<=0?Infinity:H*d/farDen,fmt=x=>(x/1000).toFixed(2)+" m";
 $("dofResult").innerHTML="<strong>"+fmt(near)+" – "+(far>100000?"∞":fmt(far))+"</strong><p>Обща дълбочина: "+(far>100000?"надалеч":((far-near)/1000).toFixed(2)+" m")+". Приблизителна сметка за full-frame.</p>";
 });
 const editRecipes={
