@@ -1,93 +1,34 @@
-# Survey Programmer Toolkit
+# Personal Toolkit
 
-A practical collection of reusable tools for survey programming, quality assurance, and workflow automation.
+A collection of practical browser-based tools.
 
-## Project structure
+## Photo Assistant
 
-- `javascript/validation.js` - small required-answer validation helpers.
-- `javascript/survey-utils.js` - reusable validation, selection counting, and normalization utilities.
-- `python/csv_quality_check.py` - basic CSV structure and blank-value checks.
-- `css/survey-components.css` - accessible, responsive survey UI components.
-- `playground/index.html` - interactive browser playground for previewing components and generating CSS overrides.
+Open the [Photo Assistant](photography/index.html) (or the [published website](https://krastyoavramov-bit.github.io/TestDcphr/photography/)) for:
+- Sony A7 IV-oriented shooting recipes for portraits, children, sports, events, landscapes, street, products, and low light.
+- Exposure equivalence, ND filter, and full-frame depth-of-field calculators.
+- Lightroom starting-point recipes and a repeatable editing workflow.
+- Photography session pricing and monthly revenue calculators.
+- Shoot preparation checklist, client notes, shot list, and a local image review checklist.
 
-## Components Playground
+The Photo Assistant runs in the browser. Session notes and checklist state are stored in that browser's local storage. Selected photos are previewed locally and are not uploaded or transmitted. Settings are educational starting points and should be adapted to the scene and equipment.
 
-Open [playground/index.html](playground/index.html) in a browser (or use GitHub Pages) to:
+## Survey Programmer Toolkit
+
+Open the [Survey Components Playground](playground/index.html) (or the [published website](https://krastyoavramov-bit.github.io/TestDcphr/playground/)) to:
 - Preview single-choice, multiple-choice, choice-card, and text-input components.
-- Adjust primary and hover colors, corner radius, text size, and option spacing.
-- Toggle helper text and interact with the live preview.
-- Copy generated CSS overrides or download them as a `.css` file.
+- Adjust colors, corner radius, text size, and option spacing.
+- Copy generated CSS overrides or download them as a .css file.
 
-The playground runs locally in the browser. It does not collect or transmit respondent answers. For deployment, enable GitHub Pages in the repository settings and use the published page URL.
-
-## JavaScript
-
-The library works in browsers and CommonJS environments, with no dependencies.
-
-Browser:
-```html
-<script src="javascript/survey-utils.js"></script>
-<script>
-  const result = SurveyUtils.validateRequired("Some answer", "Q1");
-  console.log(result.valid);
-</script>
-```
-
-Node.js:
-```js
-const SurveyUtils = require("./javascript/survey-utils");
-
-console.log(SurveyUtils.validateEmail("person@example.com"));
-console.log(SurveyUtils.validateSelectionCount(["A", "B"], { min: 1, max: 3 }));
-```
-
-Available helpers:
-- `isAnswered(value)`
-- `normalizeText(value)`
-- `countSelections(value)`
-- `validateRequired(value, questionId)`
-- `validateEmail(value, questionId)`
-- `validateNumberRange(value, min, max, questionId)`
-- `validateSelectionCount(value, limits, questionId)`
-- `validatePattern(value, pattern, message, questionId)`
-- `validateAll(validators)`
-
-## CSS
-
-Load `css/survey-components.css` and add the `spt` class to a wrapper:
-
-```html
-<div class="spt">
-  <fieldset class="spt-question">
-    <legend class="spt-question__title">Choose one option</legend>
-    <div class="spt-options">
-      <label class="spt-option">
-        <input type="radio" name="Q1" value="yes">
-        <span class="spt-option__text">Yes</span>
-      </label>
-      <label class="spt-option">
-        <input type="radio" name="Q1" value="no">
-        <span class="spt-option__text">No</span>
-      </label>
-    </div>
-  </fieldset>
-</div>
-```
-
-Customize the design with CSS variables such as `--spt-primary`, `--spt-border`, and `--spt-radius`.
+Reusable files:
+- javascript/validation.js
+- javascript/survey-utils.js
+- python/csv_quality_check.py
+- css/survey-components.css
 
 ## Principles
 
-- No collection or transmission of respondent data by default.
-- Avoid dependencies unless they provide clear value.
-- Keep examples platform-neutral where possible.
-- Preserve accessible labels, keyboard focus, and reduced-motion preferences.
-- Test edge cases and document assumptions.
-
-## Platform note
-
-These utilities are platform-neutral starting points. Test and adapt selectors, lifecycle hooks, and data formats before using them in a live Confirmit project.
-
-## License
-
-Private project. Add a license only if the repository is intended to become public.
+- Browser-first tools with no backend dependency unless needed.
+- Be clear about calculations, assumptions, and limitations.
+- Keep user data local by default.
+- Test and adapt recommendations before using them in real client work or live surveys.
