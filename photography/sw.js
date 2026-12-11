@@ -1,9 +1,10 @@
-const CACHE_NAME = "photo-assistant-v1";
+const CACHE_NAME = "photo-assistant-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
