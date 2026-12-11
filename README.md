@@ -32,3 +32,9 @@ Reusable files:
 - Be clear about calculations, assumptions, and limitations.
 - Keep user data local by default.
 - Test and adapt recommendations before using them in real client work or live surveys.
+
+## Install Photo Assistant as an app (PWA)
+
+Open the published Photo Assistant in Safari on iPhone, tap Share, choose **Add to Home Screen**, enable **Open as Web App** if shown, then tap Add. On Android, open the site in Chrome and use **Install app** or **Add to Home screen** from the browser menu.
+
+The PWA includes a web app manifest, app icon, and service worker for caching the app shell for offline reopening after the first successful online load. Some browser features and any future AI-powered analysis will still require an internet connection.
