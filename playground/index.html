@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#262d5e">
+  <title>Survey Components Playground | Survey Programmer Toolkit</title>
+  <link rel="stylesheet" href="../css/survey-components.css">
+  <style>
+    :root { color-scheme: light; --ink:#20243a; --muted:#687087; --line:#e1e5ef; --panel:#fff; --canvas:#f4f6fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--canvas); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .app-header { background:#171d42; color:#fff; padding:25px max(22px,calc((100vw - 1180px)/2)); }
+    .header-inner { max-width:1180px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .eyebrow { margin:0 0 6px; color:#b9c3ed; font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(23px,4vw,32px); letter-spacing:-.04em; }
+    .header-note { color:#cbd2ed; font-size:13px; margin:7px 0 0; }
+    .header-chip { border:1px solid #49527c; border-radius:999px; padding:8px 12px; color:#e7eaff; font-size:12px; white-space:nowrap; }
+    main { max-width:1180px; margin:26px auto 60px; padding:0 20px; }
+    .workspace { display:grid; grid-template-columns:310px minmax(0,1fr); gap:18px; align-items:start; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:0 5px 20px rgba(28,38,78,.045); }
+    .controls { padding:19px; }
+    .panel-heading { display:flex; align-items:center; justify-content:space-between; margin:0 0 17px; }
+    h2 { font-size:15px; margin:0; letter-spacing:-.02em; }
+    .small-label { color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .control-group { padding:14px 0; border-top:1px solid #edf0f5; }
+    .control-group:first-of-type { border-top:0; padding-top:0; }
+    .control-label { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:9px; font-size:12px; font-weight:700; }
+    output { color:#59617c; font-variant-numeric:tabular-nums; font-size:12px; font-weight:600; }
+    select, input[type="text"] { width:100%; min-height:38px; border:1px solid #dce1ec; border-radius:9px; padding:8px 10px; color:var(--ink); background:#fff; font:inherit; font-size:13px; }
+    input[type="range"] { width:100%; accent-color:#262d5e; }
+    input[type="color"] { width:42px; height:30px; border:1px solid #dce1ec; border-radius:7px; padding:2px; background:white; cursor:pointer; }
+    .color-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .color-value { color:var(--muted); font:12px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .toggle-row { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12px; }
+    .toggle-row input { accent-color:#262d5e; width:16px; height:16px; }
+    .stage { min-width:0; overflow:hidden; }
+    .stage-top { display:flex; align-items:center; justify-content:space-between; padding:17px 19px; border-bottom:1px solid #edf0f5; gap:12px; }
+    .stage-top p { color:var(--muted); font-size:12px; margin:4px 0 0; }
+    .preview-area { padding:clamp(18px,4vw,34px); min-height:420px; background:linear-gradient(135deg,#fff 0%,#fbfcff 100%); }
+    .preview-surface { max-width:620px; margin:0 auto; padding:clamp(18px,4vw,30px); border:1px dashed #dce2ef; border-radius:15px; background:#fff; }
+    .preview-kicker { color:#8991a7; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin:0 0 20px; }
+    .preview-surface .spt-question__title { font-size:17px; }
+    .preview-surface .spt-option { min-height:var(--demo-height,48px); padding:var(--demo-padding, .8rem .95rem); border-radius:var(--spt-radius); }
+    .preview-surface .spt-option__text { font-size:var(--demo-font, .95rem); }
+    .preview-surface .spt-option input { accent-color:var(--spt-primary); }
+    .preview-surface .spt-option:has(input:checked) { border-color:var(--spt-primary); background:var(--spt-selected-bg); }
+    .preview-surface .spt-option:hover { border-color:var(--spt-primary-hover); background:var(--spt-hover-bg); }
+    .preview-surface .spt-input { border-radius:var(--spt-radius); }
+    .preview-surface .spt-button { border-radius:var(--spt-radius); background:var(--spt-primary); }
+    .preview-surface .spt-button:hover { background:var(--spt-primary-hover); }
+    .preview-surface .spt-option input:focus-visible, .preview-surface .spt-input:focus-visible { outline:3px solid var(--spt-focus); outline-offset:2px; }
+    .preview-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:22px; color:#8991a7; font-size:11px; }
+    .dot { width:7px; height:7px; border-radius:50%; display:inline-block; background:#24a06b; margin-right:6px; }
+    .code-panel { margin-top:18px; overflow:hidden; }
+    .code-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:15px 18px; border-bottom:1px solid #edf0f5; }
+    .code-head p { color:var(--muted); margin:4px 0 0; font-size:11px; }
+    .code-actions { display:flex; gap:8px; }
+    button { border:0; border-radius:9px; padding:9px 13px; background:#262d5e; color:white; font:600 12px inherit; cursor:pointer; }
+    button.secondary { background:#f0f2f8; color:#303957; border:1px solid #e0e4ee; }
+    button:hover { filter:brightness(1.12); }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline:3px solid rgba(79,70,229,.2); outline-offset:2px; }
+    pre { margin:0; padding:18px; overflow:auto; background:#171d36; color:#e3e9ff; font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; min-height:140px; white-space:pre; }
+    .footnote { color:var(--muted); font-size:11px; line-height:1.6; margin:14px 2px 0; }
+    @media(max-width:820px) { .workspace { grid-template-columns:1fr; } .controls { order:1; } .stage { order:0; } .header-chip { display:none; } }
+    @media(max-width:480px) { main { padding:0 12px; margin-top:14px; } .app-header { padding:20px 17px; } .stage-top,.code-head { align-items:flex-start; flex-direction:column; } .code-actions { width:100%; } .code-actions button { flex:1; } }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Survey Programmer Toolkit</p>
+        <h1>Components Playground</h1>
+        <p class="header-note">Tune the interface. Preview it live. Take the CSS with you.</p>
+      </div>
+      <span class="header-chip">LIVE CSS GENERATOR</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="workspace">
+      <section class="panel controls" aria-labelledby="controls-title">
+        <div class="panel-heading"><h2 id="controls-title">Design controls</h2><span class="small-label">Customize</span></div>
+
+        <div class="control-group">
+          <label class="control-label" for="component">Component preview</label>
+          <select id="component">
+            <option value="radio">Single choice (radio)</option>
+            <option value="checkbox">Multiple choice (checkbox)</option>
+            <option value="grid">Choice cards</option>
+            <option value="input">Text input</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><label for="primary">Primary color</label><span class="color-value" id="primaryValue">#262D5E</span></div>
+          <div class="color-row"><span class="small-label">Selected / button</span><input id="primary" type="color" value="#262d5e"></div>
+        </div>
+        <div class="control-group">
+          <div class="control-label"><label for="hover">Hover color</label><span class="color-value" id="hoverValue">#3B477F</span></div>
+          <div class="color-row"><span class="small-label">Hover state</span><input id="hover" type="color" value="#3b477f"></div>
+        </div>
+        <div class="control-group">
+          <div class="control-label"><label for="radius">Corner radius</label><output id="radiusValue">12 px</output></div>
+          <input id="radius" type="range" min="0" max="24" value="12">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><label for="fontSize">Text size</label><output id="fontValue">15 px</output></div>
+          <input id="fontSize" type="range" min="12" max="20" value="15">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><label for="padding">Option spacing</label><output id="paddingValue">13 px</output></div>
+          <input id="padding" type="range" min="6" max="22" value="13">
+        </div>
+        <div class="control-group">
+          <label class="toggle-row" for="showHint"><span>Show helper text</span><input id="showHint" type="checkbox" checked></label>
+        </div>
+        <div class="control-group">
+          <button class="secondary" id="reset" type="button" style="width:100%">Reset to defaults</button>
+        </div>
+      </section>
+
+      <div>
+        <section class="panel stage" aria-labelledby="preview-title">
+          <div class="stage-top">
+            <div><h2 id="preview-title">Live preview</h2><p>Interact with the component to test its states.</p></div>
+            <span class="small-label">Respondent view</span>
+          </div>
+          <div class="preview-area">
+            <div class="preview-surface spt" id="preview" aria-live="polite">
+              <p class="preview-kicker">Question Q1 · Example</p>
+              <div id="componentPreview"></div>
+              <div class="preview-footer"><span><i class="dot"></i>Interactive preview</span><span>Not connected to a survey</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel code-panel" aria-labelledby="code-title">
+          <div class="code-head">
+            <div><h2 id="code-title">Generated CSS</h2><p>Paste these overrides after survey-components.css.</p></div>
+            <div class="code-actions"><button class="secondary" id="copy" type="button">Copy CSS</button><button id="download" type="button">Download .css</button></div>
+          </div>
+          <pre><code id="cssOutput"></code></pre>
+        </section>
+        <p class="footnote">The playground changes only this local preview. It does not collect, store, or send respondent answers. Browser rendering can differ slightly from Confirmit, so validate the final styling in your survey theme.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const defaults = { primary:"#262d5e", hover:"#3b477f", radius:12, font:15, padding:13, hint:true };
+      const controls = ["primary","hover","radius","fontSize","padding","showHint","component"];
+      const hex = (value) => value.toUpperCase();
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[char]));
+      const css = () => {
+        const primary = $("primary").value;
+        const hover = $("hover").value;
+        const radius = $("radius").value;
+        const font = $("fontSize").value;
+        const padding = $("padding").value;
+        return `.spt {
+  --spt-primary: ${primary};
+  --spt-primary-hover: ${hover};
+  --spt-radius: ${radius}px;
+}
+
+.spt .spt-option {
+  padding: ${Math.round(padding * 0.8)}px ${padding}px;
+  border-radius: ${radius}px;
+}
+
+.spt .spt-option__text {
+  font-size: ${font}px;
+}
+
+.spt .spt-option:has(input:checked) {
+  border-color: ${primary};
+  background: color-mix(in srgb, ${primary} 6%, white);
+}
+
+.spt .spt-option:hover,
+.spt .spt-button:hover {
+  border-color: ${hover};
+}
+
+.spt .spt-button {
+  background: ${primary};
+  border-radius: ${radius}px;
+}
+
+.spt .spt-button:hover {
+  background: ${hover};
+}`;
+      };
+      const previewMarkup = () => {
+        const hint = $("showHint").checked ? '<span class="spt-question__hint">Select the answer that best describes your opinion.</span>' : "";
+        const type = $("component").value;
+        if (type === "input") return `
+          <label class="spt-question__title" for="demoInput">What is your job title?${hint}</label>
+          <input class="spt-input" id="demoInput" type="text" placeholder="Type your answer here...">
+          <p style="color:#8a91a5;font-size:12px;margin:9px 0 0">Example text field with focus state.</p>`;
+        const choices = type === "grid"
+          ? [["Strongly agree","A"],["Agree","B"],["Neutral","C"],["Disagree","D"]]
+          : [["Very satisfied","A"],["Satisfied","B"],["Neither satisfied nor dissatisfied","C"],["Dissatisfied","D"]];
+        const inputType = type === "checkbox" ? "checkbox" : "radio";
+        const options = choices.map(([label,value]) => `
+          <label class="spt-option">
+            <input type="${inputType}" name="demoChoice" value="${value}" ${value === "A" ? "checked" : ""}>
+            <span class="spt-option__text">${escapeHtml(label)}</span>
+          </label>`).join("");
+        if (type === "grid") return `
+          <fieldset class="spt-question" style="border:0;padding:0;min-width:0">
+            <legend class="spt-question__title">How much do you agree with this statement?${hint}</legend>
+            <div class="spt-grid">${choices.map(([label,value]) => `
+              <label class="spt-card spt-option" style="display:flex;align-items:center;gap:10px;cursor:pointer">
+                <input type="radio" name="demoChoice" value="${value}" ${value === "A" ? "checked" : ""}>
+                <span class="spt-option__text">${escapeHtml(label)}</span>
+              </label>`).join("")}</div>
+          </fieldset>`;
+        return `
+          <fieldset class="spt-question" style="border:0;padding:0;min-width:0">
+            <legend class="spt-question__title">${type === "checkbox" ? "Which of these have you used?" : "How satisfied are you with the service?"}${hint}</legend>
+            <div class="spt-options">${options}</div>
+          </fieldset>`;
+      };
+      const update = () => {
+        const primary = $("primary").value;
+        const hover = $("hover").value;
+        const radius = $("radius").value;
+        const font = $("fontSize").value;
+        const padding = $("padding").value;
+        const root = $("preview");
+        root.style.setProperty("--spt-primary", primary);
+        root.style.setProperty("--spt-primary-hover", hover);
+        root.style.setProperty("--spt-radius", radius + "px");
+        root.style.setProperty("--spt-font", "system-ui, sans-serif");
+        root.style.setProperty("--demo-font", font + "px");
+        root.style.setProperty("--demo-padding", Math.round(padding * .8) + "px " + padding + "px");
+        root.style.setProperty("--demo-height", Math.max(42, Number(padding) * 2 + 22) + "px");
+        root.style.setProperty("--spt-focus", primary + "33");
+        root.style.setProperty("--spt-hover-bg", hover + "0D");
+        root.style.setProperty("--spt-selected-bg", primary + "10");
+        $("componentPreview").innerHTML = previewMarkup();
+        $("primaryValue").textContent = hex(primary);
+        $("hoverValue").textContent = hex(hover);
+        $("radiusValue").textContent = radius + " px";
+        $("fontValue").textContent = font + " px";
+        $("paddingValue").textContent = padding + " px";
+        $("cssOutput").textContent = css();
+      };
+      controls.forEach((id) => $(id).addEventListener("input", update));
+      $("reset").addEventListener("click", () => {
+        $("primary").value = defaults.primary;
+        $("hover").value = defaults.hover;
+        $("radius").value = defaults.radius;
+        $("fontSize").value = defaults.font;
+        $("padding").value = defaults.padding;
+        $("showHint").checked = defaults.hint;
+        $("component").value = "radio";
+        update();
+      });
+      $("copy").addEventListener("click", async () => {
+        const button = $("copy");
+        try {
+          await navigator.clipboard.writeText(css());
+          button.textContent = "Copied!";
+          setTimeout(() => button.textContent = "Copy CSS", 1600);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents($("cssOutput"));
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.textContent = "Select and copy";
+        }
+      });
+      $("download").addEventListener("click", () => {
+        const blob = new Blob([css()], {type:"text/css;charset=utf-8"});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "survey-component-overrides.css";
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>
