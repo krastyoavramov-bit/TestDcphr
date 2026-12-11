@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Photo Assistant",
+  "short_name": "Photo Assist",
+  "description": "Photography companion for camera settings, exposure, editing, shoot planning and business.",
+  "lang": "bg",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e1420",
+  "theme_color": "#172033",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
