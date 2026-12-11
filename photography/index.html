@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172033">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Photo Assist">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Photo Assistant | Photography Toolkit</title>
 <style>
 :root{color-scheme:dark;--bg:#0e1420;--panel:#171f2e;--panel2:#1d2839;--line:#2c394d;--ink:#f3f5f8;--muted:#a3afbf;--accent:#d8b77a;--accent2:#f0d7a8;--green:#8bc5a4;--red:#e69a9a;--radius:17px}
@@ -270,6 +276,15 @@ const critiqueTips={
 $("critique").addEventListener("change",()=>{$("critiqueTip").textContent=critiqueTips[$("critique").value];});
 loadState();makeRecipe();$("calcExposure").click();$("calcND").click();$("calcDOF").click();$("calcPrice").click();$("calcTarget").click();
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
+      console.warn("Photo Assistant offline setup could not start:", error);
+    });
+  });
+}
 </script>
 </body>
 </html>
