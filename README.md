@@ -8,6 +8,17 @@ A practical collection of reusable tools for survey programming, quality assuran
 - `javascript/survey-utils.js` - reusable validation, selection counting, and normalization utilities.
 - `python/csv_quality_check.py` - basic CSV structure and blank-value checks.
 - `css/survey-components.css` - accessible, responsive survey UI components.
+- `playground/index.html` - interactive browser playground for previewing components and generating CSS overrides.
+
+## Components Playground
+
+Open [playground/index.html](playground/index.html) in a browser (or use GitHub Pages) to:
+- Preview single-choice, multiple-choice, choice-card, and text-input components.
+- Adjust primary and hover colors, corner radius, text size, and option spacing.
+- Toggle helper text and interact with the live preview.
+- Copy generated CSS overrides or download them as a `.css` file.
+
+The playground runs locally in the browser. It does not collect or transmit respondent answers. For deployment, enable GitHub Pages in the repository settings and use the published page URL.
 
 ## JavaScript
 
