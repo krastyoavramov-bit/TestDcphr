@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172033">
+<title>Photo Assistant | Photography Toolkit</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1420;--panel:#171f2e;--panel2:#1d2839;--line:#2c394d;--ink:#f3f5f8;--muted:#a3afbf;--accent:#d8b77a;--accent2:#f0d7a8;--green:#8bc5a4;--red:#e69a9a;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#29354a 0,transparent 40%),var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1320px;margin:auto;padding:0 24px 60px}
+header{padding:27px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}.brandmark{width:45px;height:45px;border-radius:14px;background:linear-gradient(145deg,#f0d7a8,#b58d50);display:grid;place-items:center;color:#182132;font-size:23px;font-weight:900}.eyebrow{margin:0 0 3px;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}h1{font-size:clamp(22px,4vw,30px);letter-spacing:-.04em;margin:0}.subtitle{margin:3px 0 0;color:var(--muted);font-size:12px}.camera-pill{border:1px solid #536078;border-radius:999px;padding:8px 13px;color:#e5d4b5;font-size:12px;white-space:nowrap}
+nav{display:flex;gap:7px;overflow:auto;padding:17px 0 5px;scrollbar-width:thin}nav button{flex:0 0 auto;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:11px;padding:10px 14px;font-size:12px;font-weight:700}nav button.active{background:#29364a;border-color:#536078;color:var(--accent2)}nav button:hover{color:white;background:#202b3d}
+main{padding-top:18px}.view{display:none}.view.active{display:block}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:6px 0 19px}.intro h2{margin:0;font-size:22px;letter-spacing:-.03em}.intro p{margin:5px 0 0;color:var(--muted);font-size:13px;max-width:720px}
+.grid{display:grid;gap:15px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{background:linear-gradient(160deg,rgba(30,41,58,.97),rgba(22,31,46,.97));border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0;box-shadow:0 12px 35px rgba(0,0,0,.12)}.panel h3{margin:0 0 13px;font-size:14px;letter-spacing:-.01em}.muted{color:var(--muted)}.small{font-size:11px}.field{display:grid;gap:6px;margin:12px 0}.field label,.field-label{font-size:11px;color:#c3ccda;font-weight:700}.field select,.field input,.field textarea{width:100%;min-height:42px;border:1px solid #405069;border-radius:10px;background:#111a28;color:var(--ink);padding:9px 11px;outline:none}.field textarea{min-height:90px;resize:vertical}.field select:focus,.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #d8b77a22}
+.row{display:flex;gap:12px}.row>*{flex:1;min-width:0}.btn{border:1px solid #58677f;border-radius:10px;padding:10px 14px;background:#2a384d;color:white;font-size:12px;font-weight:750}.btn.primary{background:var(--accent);color:#182132;border-color:var(--accent)}.btn.ghost{background:transparent}.btn:hover{filter:brightness(1.12)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{background:#111a28;border:1px solid #344258;border-radius:13px;padding:13px}.stat strong{display:block;color:var(--accent2);font-size:23px;letter-spacing:-.04em}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.recipe{border:1px solid #3b4b62;border-radius:13px;padding:14px;background:#121b29}.recipe h4{margin:0 0 9px;font-size:12px;color:var(--accent2)}.recipe dl{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0}.recipe dt{font-size:10px;color:var(--muted)}.recipe dd{margin:1px 0 0;font-size:14px;font-weight:800}.tag{display:inline-flex;border:1px solid #536078;border-radius:999px;padding:4px 8px;color:#d9e0ea;font-size:10px;margin:3px 4px 0 0}
+.tip{border-left:3px solid var(--accent);padding:10px 12px;background:#d8b77a12;border-radius:0 10px 10px 0;color:#e8dfd0;font-size:12px;margin-top:12px}.warning{border-left-color:var(--red);background:#e69a9a12}.result{padding:14px;border:1px solid #4d5b70;border-radius:12px;background:#111a28;margin-top:12px}.result strong{font-size:20px;color:var(--accent2)}.result p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.range-line{display:flex;justify-content:space-between;gap:12px;align-items:center}.range-line output{font-size:12px;color:var(--accent2);font-weight:800}.field input[type=range]{padding:0;min-height:20px;accent-color:var(--accent)}
+.checklist{display:grid;gap:8px}.check{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;background:#111a28;border:1px solid #344258;border-radius:10px;font-size:12px;color:#dbe2eb}.check input{margin-top:3px;accent-color:var(--accent)}.check.done span{text-decoration:line-through;color:#8996a8}.progress{height:7px;border-radius:20px;background:#101826;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.photo-preview{min-height:190px;border:1px dashed #536078;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:#101826;color:var(--muted);text-align:center;padding:15px}.photo-preview img{max-width:100%;max-height:340px;object-fit:contain}.footer-note{margin-top:18px;color:#8290a4;font-size:10px;line-height:1.6}.divider{height:1px;background:var(--line);margin:15px 0}
+@media(max-width:850px){.two,.three{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.shell{padding:0 13px 40px}header{align-items:flex-start}.camera-pill{display:none}.two,.three{grid-template-columns:1fr}.intro{display:block}.panel{padding:15px}.row{flex-direction:column;gap:0}.stats{gap:7px}.stat strong{font-size:20px}nav{margin:0 -4px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="brandmark">ƒ</div><div><p class="eyebrow">Photography Toolkit</p><h1>Photo Assistant</h1><p class="subtitle">Твоят дигитален помощник зад и пред камерата.</p></div></div>
+ <div class="camera-pill">SONY α7 IV · FULL FRAME</div>
+</header>
+<nav aria-label="Основна навигация">
+ <button class="active" data-view="shoot">📷 Снимане</button>
+ <button data-view="calculators">⌗ Калкулатори</button>
+ <button data-view="editing">✦ Обработка</button>
+ <button data-view="business">€ Бизнес</button>
+ <button data-view="planner">✓ Планер</button>
+ <button data-view="review">◎ Преглед на кадър</button>
+</nav>
+<main>
+<section class="view active" id="shoot">
+ <div class="intro"><div><h2>Какво ще снимаме днес?</h2><p>Избери ситуация и получи отправни настройки за Sony A7 IV. Това са начални стойности, не магически числа. Провери експозицията и движението на място.</p></div></div>
+ <div class="grid two">
+  <div class="panel">
+   <h3>Ситуация и условия</h3>
+   <div class="field"><label for="scene">Тип снимане</label><select id="scene"><option value="portrait">Портрет</option><option value="baby">Бебе / деца</option><option value="sport">Спорт / движение</option><option value="event">Събитие / семейна снимка</option><option value="landscape">Пейзаж</option><option value="street">Улична фотография</option><option value="product">Продуктова фотография</option><option value="lowlight">Слаба светлина</option></select></div>
+   <div class="field"><label for="light">Светлина</label><select id="light"><option value="day">Дневна светлина навън</option><option value="cloud">Облачно / сянка</option><option value="indoor">Светло помещение</option><option value="dim">Тъмно помещение / вечер</option><option value="flash">Светкавица</option></select></div>
+   <div class="field"><label for="lens">Обектив</label><select id="lens"><option value="kit">Sony 28–70mm f/3.5–5.6</option><option value="fast">Светлосилен обектив f/1.4–2.8</option><option value="tele">Телефото обектив</option><option value="wide">Широкоъгълен обектив</option></select></div>
+   <div class="field"><label for="priority">Приоритет</label><select id="priority"><option value="auto">Баланс / Auto ISO</option><option value="freeze">Замразяване на движение</option><option value="blur">Размазване на фон</option><option value="quality">Максимална детайлност</option></select></div>
+   <button class="btn primary" id="makeRecipe">Покажи препоръки</button>
+  </div>
+  <div class="panel">
+   <h3>Препоръчана отправна настройка</h3>
+   <div id="recipeOutput" aria-live="polite">
+    <div class="recipe"><h4>ПОРТРЕТ · ДНЕВНА СВЕТЛИНА</h4><dl><div><dt>Режим</dt><dd>A / Aperture Priority</dd></div><div><dt>Бленда</dt><dd>f/4–5.6*</dd></div><div><dt>Скорост</dt><dd>1/250 s+</dd></div><div><dt>ISO</dt><dd>Auto ISO 100–3200</dd></div><div><dt>Фокус</dt><dd>AF-C · Eye AF</dd></div><div><dt>Серия</dt><dd>Low / Mid</dd></div></dl><p class="small muted">*С китовия обектив максималната бленда зависи от фокусното разстояние.</p></div>
+   </div>
+   <div class="tip" id="recipeTip">Фокусирай върху най-близкото до камерата око. Следи хистограмата, не само яркостта на дисплея.</div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <h3>Бързи настройки за Sony A7 IV</h3>
+  <div class="grid three">
+   <div><span class="tag">Фокус</span><p class="small">AF-C за движещи се обекти, AF-S за неподвижни. Включи Face/Eye Priority за хора и животни, когато е подходящо.</p></div>
+   <div><span class="tag">Формат</span><p class="small">RAW за максимална свобода при обработка. RAW + JPEG, ако ти трябва бърз преглед или споделяне.</p></div>
+   <div><span class="tag">Стабилизация</span><p class="small">Активирай SteadyShot при снимане от ръка. При статив провери дали трябва да го изключиш според ситуацията.</p></div>
+  </div>
+ </div>
+</section>
+<section class="view" id="calculators">
+ <div class="intro"><div><h2>Фотографски калкулатори</h2><p>Сметни експозицията, дълбочината на рязкост и ефекта от ND филтър.</p></div></div>
+ <div class="grid two">
+  <div class="panel">
+   <h3>Еквивалентна експозиция</h3>
+   <p class="small muted">Промени блендата или ISO и изчисли новата скорост, за да запазиш приблизително същата експозиция.</p>
+   <div class="row"><div class="field"><label for="baseA">Начална бленда</label><select id="baseA"><option>2.8</option><option>4</option><option selected>5.6</option><option>8</option><option>11</option><option>16</option></select></div><div class="field"><label for="baseS">Начална скорост</label><select id="baseS"><option>1/30</option><option>1/60</option><option selected>1/125</option><option>1/250</option><option>1/500</option><option>1/1000</option><option>1/2000</option></select></div></div>
+   <div class="row"><div class="field"><label for="baseISO">Начално ISO</label><select id="baseISO"><option>100</option><option>200</option><option selected>400</option><option>800</option><option>1600</option><option>3200</option><option>6400</option></select></div><div class="field"><label for="newA">Нова бленда</label><select id="newA"><option>2.8</option><option>4</option><option selected>8</option><option>11</option><option>16</option><option>22</option></select></div></div>
+   <div class="field"><label for="newISO">Ново ISO</label><select id="newISO"><option>100</option><option selected>400</option><option>800</option><option>1600</option><option>3200</option><option>6400</option></select></div>
+   <button class="btn primary" id="calcExposure">Изчисли новата скорост</button>
+   <div class="result" id="exposureResult"><strong>1/500 s</strong><p>Приблизителна скорост за същата експозиция.</p></div>
+  </div>
+  <div class="panel">
+   <h3>ND филтър за дълга експозиция</h3>
+   <p class="small muted">Колко време да експонираш след поставяне на ND филтър.</p>
+   <div class="field"><label for="ndBase">Начална скорост</label><select id="ndBase"><option value="0.001">1/1000 s</option><option value="0.002">1/500 s</option><option value="0.004">1/250 s</option><option value="0.008">1/125 s</option><option value="0.016">1/60 s</option><option value="0.033">1/30 s</option><option value="0.067">1/15 s</option><option value="0.125">1/8 s</option><option value="0.25">1/4 s</option><option value="0.5">1/2 s</option><option value="1">1 s</option></select></div>
+   <div class="field"><label for="ndStops">ND филтър</label><select id="ndStops"><option value="3">ND8 · 3 стопа</option><option value="6">ND64 · 6 стопа</option><option value="10" selected>ND1000 · около 10 стопа</option><option value="15">15 стопа</option></select></div>
+   <button class="btn primary" id="calcND">Изчисли експозицията</button>
+   <div class="result" id="ndResult"><strong>около 16 мин 40 сек</strong><p>Теоретична стойност. Направи тестов кадър и коригирай.</p></div>
+  </div>
+  <div class="panel">
+   <h3>Дълбочина на рязкост · Full Frame</h3>
+   <p class="small muted">Ориентировъчна DOF сметка с кръг на разсейване 0.03 mm за full-frame.</p>
+   <div class="row"><div class="field"><label for="dofF">Фокусно разстояние (mm)</label><input id="dofF" type="number" min="10" max="600" value="50"></div><div class="field"><label for="dofA">Бленда</label><input id="dofA" type="number" min="1" max="32" step=".1" value="2.8"></div></div>
+   <div class="field"><label for="dofD">Разстояние до обекта (m)</label><input id="dofD" type="number" min=".1" max="1000" step=".1" value="3"></div>
+   <button class="btn primary" id="calcDOF">Изчисли DOF</button>
+   <div class="result" id="dofResult"><strong>Изчисли резултата</strong><p>Близка и далечна граница на рязкост.</p></div>
+  </div>
+  <div class="panel">
+   <h3>Бърза проверка преди кадър</h3>
+   <div class="checklist">
+    <label class="check"><input type="checkbox"><span>Скоростта е достатъчна за движението.</span></label>
+    <label class="check"><input type="checkbox"><span>Фокусът е върху правилното око / обект.</span></label>
+    <label class="check"><input type="checkbox"><span>ISO не е ненужно високо.</span></label>
+    <label class="check"><input type="checkbox"><span>Хистограмата не показва изгорели светли части.</span></label>
+    <label class="check"><input type="checkbox"><span>Проверени са фона и краищата на кадъра.</span></label>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="view" id="editing">
+ <div class="intro"><div><h2>Помощник за Lightroom</h2><p>Избери визия и получи начална рецепта за обработка. Стойностите са отправна точка, не универсален preset.</p></div></div>
+ <div class="grid two">
+  <div class="panel">
+   <h3>Избери стил</h3>
+   <div class="field"><label for="editStyle">Тип обработка</label><select id="editStyle"><option value="natural">Естествен / чист портрет</option><option value="warm">Топъл golden hour</option><option value="moody">Moody / cinematic</option><option value="sport">Спорт / динамика</option><option value="product">Продукт / чист каталог</option><option value="bw">Черно-бял контраст</option></select></div>
+   <div class="field"><label for="editLight">Изходна светлина</label><select id="editLight"><option value="normal">Нормална експозиция</option><option value="dark">Леко недоекспонирана</option><option value="bright">Много ярка</option><option value="mixed">Смесена светлина</option></select></div>
+   <button class="btn primary" id="makeEdit">Генерирай насоки</button>
+  </div>
+  <div class="panel" id="editOutput" aria-live="polite">
+   <h3>Рецепта · Естествен портрет</h3>
+   <div class="stats"><div class="stat"><strong>+10</strong><span>Exposure*</span></div><div class="stat"><strong>+12</strong><span>Contrast</span></div><div class="stat"><strong>-15</strong><span>Highlights</span></div><div class="stat"><strong>+18</strong><span>Shadows</span></div></div>
+   <div class="tip">Започни с баланса на бялото и експозицията. После коригирай тоновете. Не повишавай Saturation автоматично, особено при кожа.</div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <h3>Работен ред за чиста обработка</h3>
+  <div class="grid three">
+   <div><span class="tag">01 · Основи</span><p class="small">Корекция на профил на обектива, баланс на бялото, експозиция и хайлайти.</p></div>
+   <div><span class="tag">02 · Тонове</span><p class="small">Контраст, сенки, бяла и черна точка. Следи детайла в светлите и тъмните области.</p></div>
+   <div><span class="tag">03 · Финал</span><p class="small">Цвят, локални маски, ретуш, изостряне и шумопотискане според размера на изхода.</p></div>
+  </div>
+  <p class="footer-note">*Lightroom плъзгачите зависят от RAW файла, профила на камерата и сцената. Направи малки корекции и сравнявай с оригинала.</p>
+ </div>
+</section>
+<section class="view" id="business">
+ <div class="intro"><div><h2>Фотографски бизнес</h2><p>Сметни минимална цена, време за работа и приблизителна месечна цел.</p></div></div>
+ <div class="grid two">
+  <div class="panel">
+   <h3>Калкулатор за цена на фотосесия</h3>
+   <div class="row"><div class="field"><label for="shootHours">Часове снимане</label><input id="shootHours" type="number" min="0" step=".5" value="1.5"></div><div class="field"><label for="editHours">Часове обработка</label><input id="editHours" type="number" min="0" step=".5" value="2"></div></div>
+   <div class="row"><div class="field"><label for="hourRate">Желан приход / час (€)</label><input id="hourRate" type="number" min="0" value="30"></div><div class="field"><label for="costs">Разходи за сесия (€)</label><input id="costs" type="number" min="0" value="10"></div></div>
+   <div class="field"><label for="buffer">Резерв за данъци, амортизация и непредвидени (%)</label><input id="buffer" type="number" min="0" max="90" value="20"></div>
+   <button class="btn primary" id="calcPrice">Изчисли ориентировъчна цена</button>
+   <div class="result" id="priceResult"><strong>около €141</strong><p>Моделна цена на база въведените часове и разходи. Не е данъчна или счетоводна консултация.</p></div>
+  </div>
+  <div class="panel">
+   <h3>Месечна цел</h3>
+   <div class="field"><label for="target">Желан месечен приход (€)</label><input id="target" type="number" min="0" value="1500"></div>
+   <div class="field"><label for="avgPrice">Средна цена на сесия (€)</label><input id="avgPrice" type="number" min="1" value="140"></div>
+   <button class="btn primary" id="calcTarget">Изчисли нужните сесии</button>
+   <div class="result" id="targetResult"><strong>11 сесии месечно</strong><p>Преди допълнителни постоянни разходи и данъци.</p></div>
+   <div class="tip">Не ценообразувай само времето пред камерата. Включи комуникация, подготовка, път, селекция, архив, обработка и доставка.</div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <h3>Какво да включва офертата</h3>
+  <div class="grid three">
+   <div><span class="tag">Преди</span><p class="small">Бриф, локация, дата, стил, дрехи и очаквания за крайния резултат.</p></div>
+   <div><span class="tag">По време</span><p class="small">Продължителност, брой хора / визии, резервен план и допълнително време.</p></div>
+   <div><span class="tag">След</span><p class="small">Брой обработени кадри, срок, начин на доставка, право на ползване и архив.</p></div>
+  </div>
+ </div>
+</section>
+<section class="view" id="planner">
+ <div class="intro"><div><h2>Планер за фотосесия</h2><p>Подготви техниката, клиента и кадрите. Отметките се запазват локално в този браузър.</p></div><button class="btn ghost" id="resetChecks">Нулирай отметките</button></div>
+ <div class="grid two">
+  <div class="panel"><h3>Подготовка на техниката</h3><div class="progress"><i id="gearProgress"></i></div><p class="small muted" id="gearCount">0 от 8 готови</p><div class="checklist" id="gearList">
+   <label class="check"><input type="checkbox" data-save="gear1"><span>Камера и обективи</span></label><label class="check"><input type="checkbox" data-save="gear2"><span>Батерии заредени + резервна</span></label><label class="check"><input type="checkbox" data-save="gear3"><span>SD карти форматирани и проверени</span></label><label class="check"><input type="checkbox" data-save="gear4"><span>Светкавица / осветление / тригери</span></label><label class="check"><input type="checkbox" data-save="gear5"><span>Карти памет и място за архив</span></label><label class="check"><input type="checkbox" data-save="gear6"><span>Почистени предни лещи</span></label><label class="check"><input type="checkbox" data-save="gear7"><span>Статив / отражател при нужда</span></label><label class="check"><input type="checkbox" data-save="gear8"><span>Зарядно и кабели</span></label>
+  </div></div>
+  <div class="panel"><h3>Клиент и локация</h3><div class="field"><label for="client">Клиент / проект</label><input id="client" placeholder="Напр. Семейна фотосесия"></div><div class="field"><label for="date">Дата и час</label><input id="date" type="datetime-local"></div><div class="field"><label for="location">Локация</label><input id="location" placeholder="Адрес / място"></div><div class="field"><label for="notes">Бележки и идеи</label><textarea id="notes" placeholder="Желан стил, важни кадри, контакт..."></textarea></div><button class="btn primary" id="savePlan">Запази бележките</button><span class="small muted" id="saveStatus" aria-live="polite"></span></div>
+ </div>
+ <div class="panel" style="margin-top:15px"><h3>Shot list · кадри, които не искаш да пропуснеш</h3><div class="grid three">
+  <div><span class="tag">Задължителни</span><div class="checklist"><label class="check"><input type="checkbox" data-save="shot1"><span>Общ кадър на локацията</span></label><label class="check"><input type="checkbox" data-save="shot2"><span>Основен портрет / герой</span></label><label class="check"><input type="checkbox" data-save="shot3"><span>Детайли и близки планове</span></label></div></div>
+  <div><span class="tag">Разнообразие</span><div class="checklist"><label class="check"><input type="checkbox" data-save="shot4"><span>Вертикални и хоризонтални</span></label><label class="check"><input type="checkbox" data-save="shot5"><span>Широк, среден и близък план</span></label><label class="check"><input type="checkbox" data-save="shot6"><span>Естествени моменти / движение</span></label></div></div>
+  <div><span class="tag">Финал</span><div class="checklist"><label class="check"><input type="checkbox" data-save="shot7"><span>Проверка на фокус и експозиция</span></label><label class="check"><input type="checkbox" data-save="shot8"><span>Резервни кадри на важните моменти</span></label><label class="check"><input type="checkbox" data-save="shot9"><span>Архивиране на картите след снимане</span></label></div></div>
+ </div></div>
+</section>
+<section class="view" id="review">
+ <div class="intro"><div><h2>Проверка на кадър</h2><p>Зареди снимка за локален преглед и използвай контролния списък за критика. Файлът не се качва никъде.</p></div></div>
+ <div class="grid two">
+  <div class="panel"><h3>Преглед на снимка</h3><div class="field"><label for="photoFile">Избери изображение</label><input id="photoFile" type="file" accept="image/*"></div><div class="photo-preview" id="photoPreview">Избери снимка, за да се покаже тук.</div><p class="footer-note">Прегледът е локален в браузъра. Този инструмент не анализира автоматично RAW/EXIF и не изпраща изображението към AI услуга.</p></div>
+  <div class="panel"><h3>Контролен списък за критика</h3><div class="checklist">
+   <label class="check"><input type="checkbox"><span>Фокусът е върху правилната точка.</span></label><label class="check"><input type="checkbox"><span>Има детайл в светлите части и сенките.</span></label><label class="check"><input type="checkbox"><span>Композицията води погледа към обекта.</span></label><label class="check"><input type="checkbox"><span>Фонът не отвлича вниманието.</span></label><label class="check"><input type="checkbox"><span>Цветовете и тоновете изглеждат естествено.</span></label><label class="check"><input type="checkbox"><span>Кадърът има ясна идея / емоция.</span></label>
+  </div><div class="divider"></div><div class="field"><label for="critique">Какво искаш да подобриш?</label><select id="critique"><option>Композиция</option><option>Фокус и рязкост</option><option>Експозиция</option><option>Цветове и кожа</option><option>Светлина</option></select></div><p class="small muted" id="critiqueTip">Композиция: провери краищата на кадъра, водещите линии и дали има достатъчно пространство пред погледа или движението.</p></div>
+ </div>
+</section>
+<p class="footer-note">Photo Assistant · Локален инструмент за фотографски решения. Насоките са образователни и трябва да се адаптират към реалната сцена, обектива и личния стил.</p>
+</main>
+</div>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const show=(id)=>{document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo({top:0,behavior:"smooth"});};
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+const recipes={
+portrait:{title:"ПОРТРЕТ",a:"f/2.8–5.6*",s:"1/250 s+",iso:"Auto 100–3200",focus:"AF-C · Eye AF",drive:"Single / Low",tip:"Фокусирай окото, което е най-близо до камерата. При групов портрет затвори блендата, за да останат всички лица в рязкост."},
+baby:{title:"БЕБЕ / ДЕЦА",a:"f/4–5.6*",s:"1/500 s+",iso:"Auto 100–6400",focus:"AF-C · Human Eye AF",drive:"Continuous Low/Mid",tip:"Децата се движат непредвидимо. По-добре малко по-високо ISO и рязък кадър, отколкото ниско ISO с размазано движение. Използвай тиха комуникация и безопасна дистанция."},
+sport:{title:"СПОРТ / ДВИЖЕНИЕ",a:"Най-отворена възможна",s:"1/1000–1/2000 s",iso:"Auto 100–12800",focus:"AF-C · Tracking / Zone",drive:"Continuous Hi",tip:"Започни от 1/1000 s, а при бърз спорт увеличи до 1/2000 s. Следи серията и избирай момента с най-добра позиция на тялото."},
+event:{title:"СЪБИТИЕ",a:"f/2.8–5.6*",s:"1/250 s+",iso:"Auto 100–6400",focus:"AF-C · Eye AF",drive:"Low / Mid",tip:"При групи използвай f/5.6–8 според разстоянията. Провери баланса на бялото при смесена светлина и пази светлите части."},
+landscape:{title:"ПЕЙЗАЖ",a:"f/8–f/11",s:"Според светлината",iso:"100–400",focus:"AF-S / MF",drive:"Single",tip:"Използвай статив при ниска скорост. Фокусирай внимателно и провери рязкостта по целия кадър. f/16 не винаги е по-рязко заради дифракцията."},
+street:{title:"УЛИЧНА ФОТОГРАФИЯ",a:"f/5.6–8",s:"1/500 s",iso:"Auto 100–6400",focus:"AF-C · Zone",drive:"Single / Low",tip:"Използвай достатъчна скорост за хората в кадъра. Предвиждай сцената и оставяй място в посоката на движение."},
+product:{title:"ПРОДУКТОВА ФОТОГРАФИЯ",a:"f/8–f/11",s:"Според статива",iso:"100",focus:"AF-S / MF",drive:"Single",tip:"Контролирай отраженията и фона. Стативът и постоянната светлина помагат за повторяем резултат. При близки кадри следи дълбочината на рязкост."},
+lowlight:{title:"СЛАБА СВЕТЛИНА",a:"Най-отворена възможна",s:"1/125 s+ хора",iso:"Auto 100–12800",focus:"AF-C / Eye AF",drive:"Low",tip:"Отвори блендата, стабилизирай стойката и вдигни ISO, когато трябва. Стабилизацията помага срещу трепване на камерата, но не замразява движещ се човек."}
+};
+function makeRecipe(){
+const r=recipes[$("scene").value],light=$("light").value,lens=$("lens").value,priority=$("priority").value;
+let s=r.s,iso=r.iso,a=r.a;
+if(light==="dim"||light==="indoor"){iso="Auto 800–12800";if($("scene").value!=="landscape"&&$("scene").value!=="product")s=$("scene").value==="sport"?"1/800–1/1600 s":"1/160–1/250 s";}
+if(light==="flash"){s="1/160–1/250 s*";iso="100–800";} 
+if(priority==="freeze")s="1/1000 s+";
+if(priority==="blur")a="Най-отворена възможна";
+if(priority==="quality"){iso="ISO 100–800";if(["landscape","product"].includes($("scene").value))a="f/5.6–f/8";}
+if(lens==="kit")a += " · според фокусното";
+if(lens==="tele"&&$("scene").value==="sport")s="1/1600–1/2500 s";
+const focus=r.focus+(light==="flash"?" · провери синхронизацията":"");
+$("recipeOutput").innerHTML='<div class="recipe"><h4>'+r.title+' · '+$("light").selectedOptions[0].text.toUpperCase()+'</h4><dl><div><dt>Режим</dt><dd>A или M + Auto ISO</dd></div><div><dt>Бленда</dt><dd>'+a+'</dd></div><div><dt>Скорост</dt><dd>'+s+'</dd></div><div><dt>ISO</dt><dd>'+iso+'</dd></div><div><dt>Фокус</dt><dd>'+focus+'</dd></div><div><dt>Серия</dt><dd>'+r.drive+'</dd></div></dl><p class="small muted" style="margin:10px 0 0">*Светкавицата: провери максималната sync speed и режима на синхронизация. Стойностите са стартови.</p></div>';
+$("recipeTip").textContent=r.tip;
+}
+$("makeRecipe").addEventListener("click",makeRecipe);["scene","light","lens","priority"].forEach(id=>$(id).addEventListener("change",makeRecipe));
+function speedValue(s){if(s.includes("/")){const p=s.split("/");return Number(p[0])/Number(p[1]);}return Number(s);}
+function speedText(v){if(v>=1){return v.toFixed(v<10?1:0)+" s";}const den=Math.round(1/v);return "1/"+den+" s";}
+$("calcExposure").addEventListener("click",()=>{
+const a0=Number($("baseA").value),s0=speedValue($("baseS").value),i0=Number($("baseISO").value),a1=Number($("newA").value),i1=Number($("newISO").value);
+const t=s0*Math.pow(a1/a0,2)*(i1/i0);
+$("exposureResult").innerHTML="<strong>"+speedText(t)+"</strong><p>Приблизителна скорост за същата експозиция. Избери най-близката реална стойност на камерата.</p>";
+});
+$("calcND").addEventListener("click",()=>{const t=Number($("ndBase").value)*Math.pow(2,Number($("ndStops").value));let out=t>=60?Math.floor(t/60)+" мин "+Math.round(t%60)+" сек":t>=1?t.toFixed(1)+" сек":"1/"+Math.round(1/t)+" s";$("ndResult").innerHTML="<strong>"+out+"</strong><p>Теоретично време с избрания ND филтър.</p>";});
+$("calcDOF").addEventListener("click",()=>{
+const f=Number($("dofF").value),n=Number($("dofA").value),d=Number($("dofD").value)*1000,c=.03;
+if(!(f>0&&n>0&&d>f)){ $("dofResult").innerHTML="<strong>Провери стойностите</strong><p>Разстоянието трябва да е по-голямо от фокусното разстояние.</p>";return;}
+const H=f*f/(n*c)+f,near=H*d/(H+(d-f)),far=H*d/(H-(d-f)),fmt=x=>(x/1000).toFixed(2)+" m";
+$("dofResult").innerHTML="<strong>"+fmt(near)+" – "+(far>100000?"∞":fmt(far))+"</strong><p>Обща дълбочина: "+(far>100000?"надалеч":((far-near)/1000).toFixed(2)+" m")+". Приблизителна сметка за full-frame.</p>";
+});
+const editRecipes={
+natural:{title:"Естествен / чист портрет",v:[["+10","Exposure*"],["+8","Contrast"],["-25","Highlights"],["+20","Shadows"],["-5","Texture"],["+8","Vibrance"]],tip:"Запази естествената кожа. Използвай маска за лицето само ако е необходимо, вместо да променяш целия кадър."},
+warm:{title:"Топъл golden hour",v:[["+0.2","Exposure*"],["+10","Contrast"],["-20","Highlights"],["+12","Shadows"],["+8","Temp*"],["+12","Vibrance"]],tip:"Не прекалявай с оранжевото в кожата. Температурата е относителна, коригирай според реалната светлина."},
+moody:{title:"Moody / cinematic",v:[["-0.2","Exposure*"],["+18","Contrast"],["-30","Highlights"],["-12","Shadows"],["-18","Blacks"],["-8","Saturation"]],tip:"Запази информация в сенките и не затъмнявай кожата прекомерно. Локалните маски дават по-добър контрол."},
+sport:{title:"Спорт / динамика",v:[["+0.1","Exposure*"],["+18","Contrast"],["-35","Highlights"],["+25","Shadows"],["+10","Texture"],["+12","Clarity"]],tip:"При спорт приоритет са детайлът и естествените тонове. Шумопотискането трябва да е умерено, за да не изглеждат лицата пластмасови."},
+product:{title:"Продукт / чист каталог",v:[["+0.2","Exposure*"],["+12","Contrast"],["-30","Highlights"],["+20","Shadows"],["-5","Saturation"],["+15","Texture"]],tip:"Поддържай еднакъв баланс на бялото между кадрите. Проверявай цвета на продукта спрямо реалния обект."},
+bw:{title:"Черно-бял контраст",v:[["+0.1","Exposure*"],["+25","Contrast"],["-20","Highlights"],["+15","Shadows"],["-10","Blacks"],["+20","Clarity"]],tip:"Мисли за светли и тъмни форми, не само за липсата на цвят. Провери дали основният обект се отделя от фона."}
+};
+$("makeEdit").addEventListener("click",()=>{
+const r=editRecipes[$("editStyle").value],light=$("editLight").value;
+const vals=r.v.map(x=>'<div class="stat"><strong>'+x[0]+'</strong><span>'+x[1]+'</span></div>').join("");
+let tip=r.tip;if(light==="dark")tip+=" Качи Exposure внимателно и провери шума в сенките.";if(light==="bright")tip+=" Възстанови Highlights и провери дали светлите части имат запазен детайл.";if(light==="mixed")tip+=" Коригирай баланса на бялото с локални маски, ако различните източници оцветяват обекта.";
+$("editOutput").innerHTML="<h3>Рецепта · "+r.title+"</h3><div class=\"stats\">"+vals+"</div><div class=\"tip\">"+tip+"</div>";
+});
+function money(v){return new Intl.NumberFormat("bg-BG",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(v);}
+$("calcPrice").addEventListener("click",()=>{
+const h=Number($("shootHours").value)+Number($("editHours").value),rate=Number($("hourRate").value),cost=Number($("costs").value),b=Math.min(90,Math.max(0,Number($("buffer").value)))/100;
+const total=(h*rate+cost)/(1-b);
+$("priceResult").innerHTML="<strong>"+money(total)+"</strong><p>"+h.toFixed(1)+" работни часа · преди индивидуални данъчни и счетоводни особености.</p>";
+});
+$("calcTarget").addEventListener("click",()=>{const t=Number($("target").value),p=Number($("avgPrice").value);$("targetResult").innerHTML="<strong>"+(p>0?Math.ceil(t/p):"—")+" сесии месечно</strong><p>За достигане на "+money(t)+" при средна цена "+money(p)+".</p>";});
+const keys=["gear1","gear2","gear3","gear4","gear5","gear6","gear7","gear8","shot1","shot2","shot3","shot4","shot5","shot6","shot7","shot8","shot9"];
+function loadState(){keys.forEach(k=>{const el=document.querySelector('[data-save="'+k+'"]');if(el)el.checked=localStorage.getItem("photoassistant-"+k)==="1";});["client","date","location","notes"].forEach(k=>{const el=$(k),v=localStorage.getItem("photoassistant-"+k);if(v!==null)el.value=v;});updateProgress();}
+function updateProgress(){const boxes=[...document.querySelectorAll("#gearList input")],done=boxes.filter(x=>x.checked).length;$("gearProgress").style.width=(done/boxes.length*100)+"%";$("gearCount").textContent=done+" от "+boxes.length+" готови";}
+document.querySelectorAll("[data-save]").forEach(el=>el.addEventListener("change",()=>{localStorage.setItem("photoassistant-"+el.dataset.save,el.checked?"1":"0");updateProgress();}));
+$("savePlan").addEventListener("click",()=>{["client","date","location","notes"].forEach(k=>localStorage.setItem("photoassistant-"+k,$(k).value));$("saveStatus").textContent=" Запазено локално ✓";});
+$("resetChecks").addEventListener("click",()=>{if(!confirm("Да изчистя ли всички отметки?"))return;keys.forEach(k=>localStorage.removeItem("photoassistant-"+k));document.querySelectorAll("[data-save]").forEach(el=>el.checked=false);updateProgress();});
+$("photoFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);$("photoPreview").innerHTML="";const img=document.createElement("img");img.alt="Локален преглед на избраната снимка";img.src=url;$("photoPreview").appendChild(img);});
+const critiqueTips={
+"Композиция":"Провери краищата на кадъра, водещите линии и дали има достатъчно пространство пред погледа или движението.",
+"Фокус и рязкост":"Увеличи до 100%. Провери окото или важния детайл, после прецени дали размазването е от движение или от фокус.",
+"Експозиция":"Провери хистограмата и предупрежденията за изгорели светли части. Не разчитай само на яркостта на дисплея.",
+"Цветове и кожа":"Провери неутралните зони и тоновете на кожата. Избягвай прекомерна наситеност и оранжеви/магентени оттенъци.",
+"Светлина":"Виж посоката, твърдостта и контраста на светлината. Потърси отражения в очите и нежелани сенки."
+};
+$("critique").addEventListener("change",()=>{$("critiqueTip").textContent=critiqueTips[$("critique").value];});
+loadState();makeRecipe();$("calcExposure").click();$("calcND").click();$("calcDOF").click();$("calcPrice").click();$("calcTarget").click();
+})();
+</script>
+</body>
+</html>
