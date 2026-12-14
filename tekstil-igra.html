@@ -115,7 +115,7 @@ const data={
  upholstery:{name:"Тапицерия",text:"Тапицерията е текстилното покритие на меката мебел. Тя предпазва дивана и определя неговия вид."},
  runner:{name:"Текстилна пътека за маса",text:"Текстилната пътека е декоративна ивица плат, поставена върху масата. Тя предпазва повърхността и украсява интериора."},
  lampshade:{name:"Текстилен абажур",text:"Абажурът е покрит с текстилна материя, която омекотява светлината и създава уют."},
- tapestry:{name:"Стенен гоблен",text:"Гобленът е декоративно текстилно изделие, което се поставя на стената и внася цвят и орнаменти в интериора."},
+ tapestry:{name:"Текстилно пано",text:"Текстилното пано е декоративно изделие от текстил, което се поставя на стената и внася цвят и орнаменти в интериора."},
  pouf:{name:"Текстилен пуф",text:"Пуфът е мека мебел с текстилна тапицерия. Платът образува външното покритие, а меката вътрешност му придава форма и удобство."}
 };
 const found=new Set();let soundOn=true,feedbackTimer;
@@ -129,7 +129,7 @@ document.querySelectorAll(".hotspot").forEach(button=>button.addEventListener("c
  const item=data[id];document.querySelector('.name[data-label="'+id+'"]').textContent=item.name;button.setAttribute("aria-label",item.name);count.textContent=found.size+" / 9";bar.style.width=(found.size/9*100)+"%";say("БРАВО! Открихте: "+item.name,item.text);beep(680+found.size*45,.13);
  if(found.size===9)setTimeout(finish,850);
 }));
-function reset(){found.clear();document.querySelectorAll(".hotspot").forEach(b=>{b.classList.remove("found");b.setAttribute("aria-pressed","false")});document.querySelectorAll(".item").forEach(x=>x.classList.remove("done"));count.textContent="0 / 9";bar.style.width="0%";feedback.classList.remove("show");document.getElementById("finish").classList.remove("show");document.getElementById("confetti").innerHTML="";say("Готови ли сте?","Открийте деветте текстилни елемента в стаята.");}
+function reset(){found.clear();document.querySelectorAll(".hotspot").forEach(b=>{b.classList.remove("found");b.setAttribute("aria-pressed","false")});document.querySelectorAll(".item").forEach(x=>x.classList.remove("done"));document.querySelectorAll(".name").forEach(x=>x.textContent="?");document.querySelectorAll(".hotspot").forEach(b=>b.setAttribute("aria-label","Открий предмета"));count.textContent="0 / 9";bar.style.width="0%";feedback.classList.remove("show");document.getElementById("finish").classList.remove("show");document.getElementById("confetti").innerHTML="";say("Готови ли сте?","Открийте деветте текстилни елемента в стаята.");}
 document.getElementById("resetBtn").addEventListener("click",reset);document.getElementById("playAgain").addEventListener("click",reset);
 document.getElementById("soundBtn").addEventListener("click",e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?"🔊 Звук: включен":"🔇 Звук: изключен";e.currentTarget.setAttribute("aria-pressed",String(soundOn));if(soundOn)beep()});
 document.getElementById("fullBtn").addEventListener("click",()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
