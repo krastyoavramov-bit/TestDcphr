@@ -38,7 +38,7 @@ h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,48px);line-height:1.04;mar
 .items{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
 .item{background:#fffaf2;border:1px solid #e3d8c6;border-radius:12px;padding:10px 7px;text-align:center;min-height:72px;display:flex;flex-direction:column;justify-content:center;gap:5px;transition:background .25s,border-color .25s}
 .item .symbol{font-size:20px;line-height:1}
-.item .name{font-size:clamp(10px,1vw,13px);font-weight:750}
+.item .name{font-size:clamp(10px,1vw,13px);font-weight:750;letter-spacing:.04em}
 .item.done{background:#e8f4e8;border-color:#a9c9a9;color:#22663e}
 .feedback{position:fixed;left:50%;bottom:22px;z-index:8;transform:translate(-50%,25px);opacity:0;pointer-events:none;background:#fffdf6;border:1px solid #c8d9c5;border-radius:16px;box-shadow:0 12px 35px #14261d30;padding:14px 18px;width:min(440px,calc(100% - 28px));transition:opacity .25s,transform .25s}
 .feedback.show{opacity:1;transform:translate(-50%,0)}
@@ -77,26 +77,26 @@ h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,48px);line-height:1.04;mar
   <section class="room-shell" aria-label="Интерактивна снимка на хол">
     <div class="room" id="room">
       <img src="https://i.pinimg.com/736x/1a/e4/51/1ae451c5573beeca25560d74cae2b1e2.jpg" alt="Фотография на уютен хол с диван, кресло, килим, пердета, възглавници и стенни текстилни декорации">
-      <button class="hotspot" data-id="rug" style="left:9%;top:70%;width:82%;height:27%" aria-label="Килим"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="curtains" style="left:82%;top:5%;width:17%;height:52%" aria-label="Пердета"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="pillows" style="left:40%;top:41%;width:35%;height:17%" aria-label="Декоративни възглавници"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="throw" style="left:2%;top:48%;width:23%;height:36%" aria-label="Текстил върху креслото"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="upholstery" style="left:31%;top:51%;width:49%;height:24%" aria-label="Тапицерия на дивана"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="runner" style="left:75%;top:78%;width:23%;height:19%" aria-label="Плетен пуф"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="lampshade" style="left:82%;top:35%;width:16%;height:22%" aria-label="Декоративна стенна плетка"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="tapestry" style="left:25%;top:13%;width:42%;height:30%" aria-label="Стенен гоблен"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="rug" style="left:18%;top:78%;width:62%;height:16%" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="curtains" style="left:84%;top:12%;width:12%;height:35%" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="pillows" style="left:44%;top:45%;width:25%;height:12%" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="throw" style="left:5%;top:55%;width:18%;height:25%" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="upholstery" style="left:35%;top:58%;width:40%;height:16%" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="runner" style="left:75%;top:78%;width:23%;height:19%" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="lampshade" style="left:84%;top:38%;width:12%;height:15%" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="tapestry" style="left:32%;top:17%;width:28%;height:20%" aria-label="Открий предмета"><span class="check">✓</span></button>
       <div class="room-tip">Натиснете върху открития предмет</div>
     </div>
   </section>
   <section class="items" id="items" aria-label="Списък с осемте елемента">
-    <div class="item" data-item="rug"><span class="symbol">▧</span><span class="name">Килим</span></div>
-    <div class="item" data-item="curtains"><span class="symbol">▥</span><span class="name">Пердета</span></div>
-    <div class="item" data-item="pillows"><span class="symbol">▱</span><span class="name">Възглавници</span></div>
-    <div class="item" data-item="throw"><span class="symbol">▰</span><span class="name">Текстил върху кресло</span></div>
-    <div class="item" data-item="upholstery"><span class="symbol">▤</span><span class="name">Тапицерия</span></div>
-    <div class="item" data-item="runner"><span class="symbol">▱</span><span class="name">Плетен пуф</span></div>
-    <div class="item" data-item="lampshade"><span class="symbol">♧</span><span class="name">Стенна плетка</span></div>
-    <div class="item" data-item="tapestry"><span class="symbol">▦</span><span class="name">Гоблен</span></div>
+    <div class="item" data-item="rug"><span class="symbol">▧</span><span class="name" data-label="rug">?</span></div>
+    <div class="item" data-item="curtains"><span class="symbol">▥</span><span class="name" data-label="curtains">?</span></div>
+    <div class="item" data-item="pillows"><span class="symbol">▱</span><span class="name" data-label="pillows">?</span></div>
+    <div class="item" data-item="throw"><span class="symbol">▰</span><span class="name" data-label="throw">?</span></div>
+    <div class="item" data-item="upholstery"><span class="symbol">▤</span><span class="name" data-label="upholstery">?</span></div>
+    <div class="item" data-item="runner"><span class="symbol">▱</span><span class="name" data-label="runner">?</span></div>
+    <div class="item" data-item="lampshade"><span class="symbol">♧</span><span class="name" data-label="lampshade">?</span></div>
+    <div class="item" data-item="tapestry"><span class="symbol">▦</span><span class="name" data-label="tapestry">?</span></div>
   </section>
 </main>
 <div class="feedback" id="feedback" role="status" aria-live="polite"><strong id="feedbackTitle">Браво!</strong><p id="feedbackText"></p></div>
@@ -123,7 +123,7 @@ function celebrate(){const layer=document.getElementById("confetti");layer.inner
 function finish(){document.getElementById("finish").classList.add("show");celebrate();beep(880,.2);setTimeout(()=>beep(1100,.25),170)}
 document.querySelectorAll(".hotspot").forEach(button=>button.addEventListener("click",()=>{
  const id=button.dataset.id;if(found.has(id))return;found.add(id);button.classList.add("found");button.setAttribute("aria-pressed","true");document.querySelector('[data-item="'+id+'"]').classList.add("done");
- const item=data[id];count.textContent=found.size+" / 8";bar.style.width=(found.size/8*100)+"%";say("БРАВО! Открихте: "+item.name,item.text);beep(680+found.size*45,.13);
+ const item=data[id];document.querySelector('.name[data-label="'+id+'"]').textContent=item.name;button.setAttribute("aria-label",item.name);count.textContent=found.size+" / 8";bar.style.width=(found.size/8*100)+"%";say("БРАВО! Открихте: "+item.name,item.text);beep(680+found.size*45,.13);
  if(found.size===8)setTimeout(finish,850);
 }));
 function reset(){found.clear();document.querySelectorAll(".hotspot").forEach(b=>{b.classList.remove("found");b.setAttribute("aria-pressed","false")});document.querySelectorAll(".item").forEach(x=>x.classList.remove("done"));count.textContent="0 / 8";bar.style.width="0%";feedback.classList.remove("show");document.getElementById("finish").classList.remove("show");document.getElementById("confetti").innerHTML="";say("Готови ли сте?","Открийте осемте текстилни елемента в стаята.");}
