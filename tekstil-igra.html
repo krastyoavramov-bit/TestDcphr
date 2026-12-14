@@ -25,7 +25,7 @@ h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,48px);line-height:1.04;mar
 .progress{height:8px;background:#e7e0d3;border-radius:20px;overflow:hidden;margin-top:7px}
 .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#348b55,#80b76d);border-radius:20px;transition:width .45s ease}
 .room-shell{position:relative;border:8px solid #fffaf0;border-radius:20px;overflow:hidden;box-shadow:0 16px 42px #392d1e24;background:#d9cdb9}
-.room{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden}
+.room{position:relative;aspect-ratio:1/1;width:100%;max-width:1050px;margin:auto;overflow:hidden}
 .room img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
 .room:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff70}
 .hotspot{position:absolute;z-index:2;border:2px solid transparent;background:transparent;border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;display:grid;place-items:center;padding:0}
@@ -76,15 +76,15 @@ h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,48px);line-height:1.04;mar
   </section>
   <section class="room-shell" aria-label="Интерактивна снимка на хол">
     <div class="room" id="room">
-      <img src="./assets/tekstil-room.webp" alt="Реалистичен хол с диван, килим, пердета, възглавници, одеяло, покривка, лампа и стенен гоблен">
-      <button class="hotspot" data-id="rug" style="left:25%;top:78%;width:52%;height:19%" aria-label="Килим"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="curtains" style="left:72%;top:0;width:27%;height:67%" aria-label="Пердета"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="pillows" style="left:27%;top:38%;width:29%;height:21%" aria-label="Декоративни възглавници"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="throw" style="left:8%;top:44%;width:20%;height:38%" aria-label="Одеяло"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="upholstery" style="left:17%;top:47%;width:59%;height:33%" aria-label="Тапицерия на дивана"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="runner" style="left:39%;top:60%;width:34%;height:20%" aria-label="Текстилна покривка"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="lampshade" style="left:1%;top:10%;width:16%;height:28%" aria-label="Текстилен абажур"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="tapestry" style="left:24%;top:4%;width:18%;height:34%" aria-label="Стенен текстилен гоблен"><span class="check">✓</span></button>
+      <img src="https://i.pinimg.com/736x/1a/e4/51/1ae451c5573beeca25560d74cae2b1e2.jpg" alt="Фотография на уютен хол с диван, кресло, килим, пердета, възглавници и стенни текстилни декорации">
+      <button class="hotspot" data-id="rug" style="left:9%;top:70%;width:82%;height:27%" aria-label="Килим"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="curtains" style="left:82%;top:5%;width:17%;height:52%" aria-label="Пердета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="pillows" style="left:40%;top:41%;width:35%;height:17%" aria-label="Декоративни възглавници"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="throw" style="left:2%;top:48%;width:23%;height:36%" aria-label="Текстил върху креслото"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="upholstery" style="left:31%;top:51%;width:49%;height:24%" aria-label="Тапицерия на дивана"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="runner" style="left:75%;top:78%;width:23%;height:19%" aria-label="Плетен пуф"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="lampshade" style="left:82%;top:35%;width:16%;height:22%" aria-label="Декоративна стенна плетка"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="tapestry" style="left:25%;top:13%;width:42%;height:30%" aria-label="Стенен гоблен"><span class="check">✓</span></button>
       <div class="room-tip">Натиснете върху открития предмет</div>
     </div>
   </section>
@@ -92,10 +92,10 @@ h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,48px);line-height:1.04;mar
     <div class="item" data-item="rug"><span class="symbol">▧</span><span class="name">Килим</span></div>
     <div class="item" data-item="curtains"><span class="symbol">▥</span><span class="name">Пердета</span></div>
     <div class="item" data-item="pillows"><span class="symbol">▱</span><span class="name">Възглавници</span></div>
-    <div class="item" data-item="throw"><span class="symbol">▰</span><span class="name">Одеяло</span></div>
+    <div class="item" data-item="throw"><span class="symbol">▰</span><span class="name">Текстил върху кресло</span></div>
     <div class="item" data-item="upholstery"><span class="symbol">▤</span><span class="name">Тапицерия</span></div>
-    <div class="item" data-item="runner"><span class="symbol">▱</span><span class="name">Покривка</span></div>
-    <div class="item" data-item="lampshade"><span class="symbol">♧</span><span class="name">Абажур</span></div>
+    <div class="item" data-item="runner"><span class="symbol">▱</span><span class="name">Плетен пуф</span></div>
+    <div class="item" data-item="lampshade"><span class="symbol">♧</span><span class="name">Стенна плетка</span></div>
     <div class="item" data-item="tapestry"><span class="symbol">▦</span><span class="name">Гоблен</span></div>
   </section>
 </main>
@@ -111,9 +111,9 @@ const data={
  pillows:{name:"Декоративни възглавници",text:"Калъфките на възглавниците са от плат и могат да имат различни цветове, шарки и текстури."},
  throw:{name:"Одеяло",text:"Одеялото е текстилно изделие, което ни топли и може да служи и като декорация."},
  upholstery:{name:"Тапицерия",text:"Тапицерията е текстилното покритие на меката мебел. Тя предпазва дивана и определя неговия вид."},
- runner:{name:"Текстилна покривка",text:"Покривката е изработена от плат и предпазва или украсява повърхността на масата."},
- lampshade:{name:"Текстилен абажур",text:"Абажурът тук е покрит с текстил. Материята омекотява светлината и създава приятна атмосфера."},
- tapestry:{name:"Стенен текстилен гоблен",text:"Гобленът е декоративно текстилно изделие, което се поставя на стената."}
+ runner:{name:"Плетен пуф",text:"Пуфът е покрит с плетена или тъкана материя. Текстилът придава интересна повърхност и уют."},
+ lampshade:{name:"Декоративна стенна плетка",text:"Плетената стенна декорация е изработена от текстилни нишки и служи за украса на дома."},
+ tapestry:{name:"Стенен гоблен",text:"Гобленът е декоративно текстилно изделие, което се поставя на стената и внася цвят и орнаменти в интериора."}
 };
 const found=new Set();let soundOn=true,feedbackTimer;
 const count=document.getElementById("count"),bar=document.getElementById("bar"),feedback=document.getElementById("feedback");
