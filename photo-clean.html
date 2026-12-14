@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Photo Clean | Локален редактор</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b2e;--panel2:#1a2540;--line:#293653;--text:#f4f6fb;--muted:#a8b3c9;--accent:#8b9cff;--good:#76d6ad;--danger:#ff8f9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1d2b50 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#a8b4ff,#6b78df);display:grid;place-items:center;color:#11182d;font-weight:900;font-size:20px}.brand h1{font-size:20px;margin:0;letter-spacing:-.4px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.local{border:1px solid #345746;color:#9be2bf;background:#10251f;border-radius:999px;padding:7px 11px;font-size:12px;white-space:nowrap}
+.hero{margin:0 0 22px}.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.12;letter-spacing:-1px;margin:0 0 9px}.hero p{color:var(--muted);max-width:720px;margin:0}
+.panel{background:linear-gradient(180deg,rgba(24,35,59,.96),rgba(17,26,45,.96));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 55px #0003}
+.upload{border:1.5px dashed #53658b;border-radius:16px;padding:26px 18px;text-align:center;background:#111a2d;transition:.2s}.upload.drag{border-color:var(--accent);background:#202c4a}.upload .glyph{font-size:28px}.upload strong{display:block;font-size:16px;margin:5px 0}.upload p{margin:0 0 14px;color:var(--muted);font-size:13px}
+button,.filebtn{border:0;border-radius:11px;padding:11px 15px;font:inherit;font-weight:650;cursor:pointer;background:var(--accent);color:#10172b;transition:filter .15s,transform .15s}button:hover,.filebtn:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#263451;color:var(--text);border:1px solid #3b4c6e}.quiet{background:transparent;color:var(--muted);border:1px solid var(--line)}.danger{color:#ffb1ba;border-color:#69404a;background:#2c1b27}.hidden{display:none!important}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:17px 0}.toolbar .spacer{flex:1}.count{color:var(--muted);font-size:13px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:18px}.stage{min-width:0}.stagehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.stagehead h3,.side h3{margin:0;font-size:15px}.stagehead span{color:var(--muted);font-size:12px}
+.canvasbox{position:relative;background:#080d18;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:180px;display:grid;place-items:center}.canvasbox canvas{display:block;max-width:100%;height:auto}.canvasbox canvas+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.empty{padding:48px 18px;text-align:center;color:var(--muted)}.empty b{display:block;color:#e3e8f4;margin-bottom:5px}
+.side{display:flex;flex-direction:column;gap:13px}.sidebox{border:1px solid var(--line);background:#111a2c;border-radius:14px;padding:15px}.sidebox p{margin:6px 0 0;color:var(--muted);font-size:12px}.control{margin-top:13px}.control label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#dce3f2;margin-bottom:7px}.control input{width:100%;accent-color:var(--accent)}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}
+.queue{margin-top:18px}.queuehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.queuehead h3{font-size:15px;margin:0}.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.item{border:1px solid var(--line);background:#111a2c;border-radius:13px;padding:9px;min-width:0}.item.active{border-color:var(--accent);box-shadow:0 0 0 2px #8b9cff25}.item button.thumb{padding:0;background:none;width:100%;border-radius:8px;overflow:hidden;display:block}.item img{width:100%;height:105px;object-fit:cover;display:block}.itemname{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 0 3px}.itemmeta{display:flex;justify-content:space-between;gap:5px;color:var(--muted);font-size:11px}.itemmeta .done{color:var(--good)}.itemactions{display:flex;gap:6px;margin-top:8px}.itemactions button{padding:7px 8px;font-size:11px;flex:1}
+.progress{height:6px;background:#27334e;border-radius:9px;overflow:hidden;margin-top:12px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c8bff,#78d6b1);transition:width .2s}
+.notice{border-left:3px solid #8b9cff;padding:9px 11px;background:#1a2540;border-radius:0 9px 9px 0;color:#c5cee1;font-size:12px;margin-top:13px}
+footer{color:#8390aa;font-size:11px;text-align:center;margin-top:24px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.sidebox:last-child{grid-column:1/-1}}
+@media(max-width:520px){.wrap{padding:18px 12px 40px}.top{align-items:flex-start}.local{font-size:10px;padding:6px 8px}.panel{padding:13px;border-radius:16px}.side{grid-template-columns:1fr}.sidebox:last-child{grid-column:auto}.toolbar button{flex:1}.toolbar .spacer{display:none}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.item img{height:90px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">PC</div><div><h1>Photo Clean</h1><p>Локален редактор за твоите снимки</p></div></div>
+  <div class="local">● Снимките остават на устройството</div>
+</header>
+<section class="hero"><h2>Почисти снимката.<br>Запази спомена.</h2><p>Добави снимки, маркирай зоната за възстановяване с четката и обработи цялата опашка. Работи локално в браузъра.</p></section>
+<section class="panel">
+  <div class="upload" id="drop">
+    <div class="glyph">▧</div><strong>Пусни снимките тук</strong><p>Можеш да избереш няколко файла наведнъж · JPG, JPEG, PNG и WebP</p>
+    <label class="filebtn" for="files">Избери снимки</label><input id="files" class="hidden" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
+  </div>
+  <div class="toolbar">
+    <span class="count" id="count">Няма добавени снимки</span><span class="spacer"></span>
+    <button class="secondary" id="clear" disabled>Изчисти</button>
+    <button id="process" disabled>Обработи маркираните</button>
+    <button class="secondary" id="zip" disabled>Свали всички ZIP</button>
+  </div>
+  <div class="workspace">
+    <div class="stage">
+      <div class="stagehead"><h3>Редакция</h3><span id="activeName">Избери снимка от опашката</span></div>
+      <div class="canvasbox" id="canvasbox"><div class="empty"><b>Тук ще се появи снимката</b>Добави една или повече снимки, за да започнеш.</div></div>
+      <div class="toolbar" style="margin-bottom:0">
+        <button class="secondary" id="undo" disabled>↶ Отмени</button>
+        <button class="quiet" id="erase" disabled>Изтрий маркировката</button>
+        <span class="spacer"></span><span class="count" id="maskInfo">Маркирай само зоната за възстановяване</span>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="sidebox"><h3>Инструмент</h3><p>Оцвети с четката областта, която искаш да бъде възстановена. Работи върху всяка снимка поотделно.</p>
+        <div class="control"><label for="brush">Размер на четката <b id="brushVal">28 px</b></label><input id="brush" type="range" min="5" max="100" value="28"></div>
+        <div class="control"><label for="radius">Сила на възстановяване <b id="radiusVal">5 px</b></label><input id="radius" type="range" min="1" max="15" value="5"></div>
+      </div>
+      <div class="sidebox"><h3>Експорт</h3><p>Запазваме оригиналните размери. PNG е без загуба; JPG се записва с максимално качество.</p>
+        <div class="control"><label for="format">Формат</label><select id="format" style="width:100%;padding:10px;background:#202c45;color:white;border:1px solid #405173;border-radius:9px"><option value="original">Като оригинала</option><option value="image/png">PNG · без загуба</option><option value="image/jpeg">JPG · качество 100%</option></select></div>
+        <div class="notice">Възстановяването променя само маркираната зона. При сложен фон резултатът може да не възстанови детайлите напълно идентично.</div>
+      </div>
+      <div class="sidebox"><h3>Обработка</h3><p id="engine">Зареждам инструмента за обработка…</p><div class="progress"><i id="progress"></i></div><p id="progressText">Изчакване</p></div>
+    </aside>
+  </div>
+  <div class="queue"><div class="queuehead"><h3>Опашка със снимки</h3><span class="count" id="queueStatus">0 файла</span></div><div class="items" id="items"></div></div>
+</section>
+<footer>Photo Clean · Обработката се изпълнява в браузъра. Не качваме изображенията на сървър.</footer>
+</div>
+<script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const filesInput=$('files'),drop=$('drop'),itemsEl=$('items'),box=$('canvasbox');
+let queue=[],activeId=null,cvReady=false,cvPromise=null,brush=28,radius=5,painting=false,lastPoint=null,history=[];
+let photoCanvas=null,maskCanvas=null,photoCtx=null,maskCtx=null,previewImg=null;
+const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+const formatBytes=n=>n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
+function updateCounts(){
+ $('count').textContent=queue.length?queue.length+' снимки в опашката':'Няма добавени снимки';
+ $('queueStatus').textContent=queue.length+' файла';
+ $('clear').disabled=!queue.length;
+ $('process').disabled=!queue.some(x=>x.hasMask)&&!queue.some(x=>x.status==='done');
+ $('zip').disabled=!queue.some(x=>x.outputBlob);
+}
+function getActive(){return queue.find(x=>x.id===activeId)}
+function addFiles(list){
+ [...list].filter(f=>/^image\/(jpeg|png|webp)$/.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name)).forEach(file=>{
+  const item={id:uid(),file,url:URL.createObjectURL(file),name:file.name,status:'ready',hasMask:false,outputBlob:null,outputUrl:null,mask:null,previewW:0,previewH:0};
+  const im=new Image();im.onload=()=>{item.width=im.naturalWidth;item.height=im.naturalHeight;renderQueue();if(!activeId)selectItem(item.id)};im.src=item.url;item.img=im;queue.push(item);
+ });
+ filesInput.value='';updateCounts();renderQueue();
+}
+function renderQueue(){
+ itemsEl.innerHTML='';
+ queue.forEach(item=>{
+  const card=document.createElement('div');card.className='item'+(item.id===activeId?' active':'');
+  const thumb=document.createElement('button');thumb.className='thumb';thumb.type='button';thumb.innerHTML='<img alt="">';thumb.querySelector('img').src=item.outputUrl||item.url;thumb.addEventListener('click',()=>selectItem(item.id));
+  const name=document.createElement('div');name.className='itemname';name.textContent=item.name;
+  const meta=document.createElement('div');meta.className='itemmeta';const dims=document.createElement('span');dims.textContent=item.width?item.width+'×'+item.height:formatBytes(item.file.size);const status=document.createElement('span');status.textContent=item.status==='done'?'Готово':item.status==='working'?'Обработка…':item.hasMask?'Маркирана':'Чака';if(item.status==='done')status.className='done';meta.append(dims,status);
+  const actions=document.createElement('div');actions.className='itemactions';const choose=document.createElement('button');choose.className='secondary';choose.textContent='Редактирай';choose.onclick=()=>selectItem(item.id);actions.append(choose);
+  if(item.outputBlob){const dl=document.createElement('button');dl.textContent='Свали';dl.onclick=()=>downloadItem(item);actions.append(dl)}
+  card.append(thumb,name,meta,actions);itemsEl.append(card);
+ });
+ updateCounts();
+}
+function selectItem(id){
+ activeId=id;const item=getActive();if(!item||!item.img.complete)return;
+ const maxW=1400,maxH=1000,scale=Math.min(1,maxW/item.width,maxH/item.height);
+ const w=Math.max(1,Math.round(item.width*scale)),h=Math.max(1,Math.round(item.height*scale));
+ item.previewW=w;item.previewH=h;
+ photoCanvas=document.createElement('canvas');photoCanvas.width=w;photoCanvas.height=h;photoCtx=photoCanvas.getContext('2d',{willReadFrequently:true});photoCtx.drawImage(item.img,0,0,w,h);
+ maskCanvas=document.createElement('canvas');maskCanvas.width=w;maskCanvas.height=h;maskCtx=maskCanvas.getContext('2d',{willReadFrequently:true});
+ if(item.mask){maskCtx.drawImage(item.mask,0,0,w,h)}
+ history=[];previewImg=item.img;
+ box.innerHTML='';box.append(photoCanvas,maskCanvas);
+ photoCanvas.style.width='100%';photoCanvas.style.height='auto';maskCanvas.style.width='100%';maskCanvas.style.height='100%';
+ $('activeName').textContent=item.name+' · '+item.width+' × '+item.height;
+ $('undo').disabled=true;$('erase').disabled=false;$('maskInfo').textContent=item.hasMask?'Има маркирана зона':'Маркирай зоната с четката';
+ $('brush').disabled=false;renderQueue();
+}
+function point(e){
+ const r=maskCanvas.getBoundingClientRect();
+ return {x:(e.clientX-r.left)*(maskCanvas.width/r.width),y:(e.clientY-r.top)*(maskCanvas.height/r.height)};
+}
+function saveHistory(){if(!maskCtx)return;history.push(maskCtx.getImageData(0,0,maskCanvas.width,maskCanvas.height));if(history.length>8)history.shift();$('undo').disabled=false}
+function drawDot(p){maskCtx.beginPath();maskCtx.arc(p.x,p.y,brush/2,0,Math.PI*2);maskCtx.fillStyle='rgba(255,60,90,.62)';maskCtx.fill()}
+function startPaint(e){if(!maskCanvas||!getActive())return;e.preventDefault();saveHistory();painting=true;maskCanvas.setPointerCapture(e.pointerId);lastPoint=point(e);drawDot(lastPoint)}
+function movePaint(e){if(!painting)return;e.preventDefault();const p=point(e);maskCtx.beginPath();maskCtx.moveTo(lastPoint.x,lastPoint.y);maskCtx.lineTo(p.x,p.y);maskCtx.lineWidth=brush;maskCtx.lineCap='round';maskCtx.lineJoin='round';maskCtx.strokeStyle='rgba(255,60,90,.62)';maskCtx.stroke();lastPoint=p}
+function endPaint(){if(!painting)return;painting=false;const item=getActive();if(item){item.mask=document.createElement('canvas');item.mask.width=maskCanvas.width;item.mask.height=maskCanvas.height;item.mask.getContext('2d').drawImage(maskCanvas,0,0);item.hasMask=maskCtx.getImageData(0,0,maskCanvas.width,maskCanvas.height).data.some((v,i)=>i%4===3&&v>0);$('maskInfo').textContent=item.hasMask?'Има маркирана зона':'Маркирай зоната с четката';renderQueue()}}
+function clearMask(){if(!maskCtx)return;saveHistory();maskCtx.clearRect(0,0,maskCanvas.width,maskCanvas.height);const item=getActive();if(item){item.mask=null;item.hasMask=false;item.status='ready'}$('maskInfo').textContent='Маркировката е изчистена';renderQueue()}
+function undo(){if(!history.length||!maskCtx)return;maskCtx.putImageData(history.pop(),0,0);const item=getActive();if(item){item.mask=document.createElement('canvas');item.mask.width=maskCanvas.width;item.mask.height=maskCanvas.height;item.mask.getContext('2d').drawImage(maskCanvas,0,0);const d=maskCtx.getImageData(0,0,maskCanvas.width,maskCanvas.height).data;item.hasMask=false;for(let i=3;i<d.length;i+=4){if(d[i]){item.hasMask=true;break}}$('maskInfo').textContent=item.hasMask?'Има маркирана зона':'Няма маркировка';renderQueue()}$('undo').disabled=!history.length}
+async function loadCv(){
+ if(cvReady)return true;if(cvPromise)return cvPromise;
+ cvPromise=new Promise((resolve,reject)=>{
+  const started=Date.now();
+  const check=()=>{if(window.cv&&cv.Mat&&cv.inpaint){cvReady=true;$('engine').textContent='Готов · обработка локално в браузъра';resolve(true);return}if(Date.now()-started>45000){$('engine').textContent='Не успях да заредя OpenCV. Провери интернет връзката.';reject(new Error('OpenCV не се зареди'));return}setTimeout(check,250)};
+  if(window.cv){if(window.cv.Mat)check();else{window.cv.onRuntimeInitialized=check;setTimeout(check,250)}}else{const s=document.querySelector('script[src*="opencv.js"]');if(s)s.addEventListener('load',check,{once:true});setTimeout(check,300)}
+ });
+ return cvPromise;
+}
+function findMaskBounds(canvas){
+ const c=canvas.getContext('2d',{willReadFrequently:true}),w=canvas.width,h=canvas.height,d=c.getImageData(0,0,w,h).data;
+ let minX=w,minY=h,maxX=-1,maxY=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(d[(y*w+x)*4+3]>12){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}}
+ return maxX<0?null:{minX,minY,maxX,maxY};
+}
+async function processItem(item,index,total){
+ item.status='working';renderQueue();$('progressText').textContent='Обработвам '+(index+1)+' от '+total+': '+item.name;$('progress').style.width=(index/total*100)+'%';
+ const bounds=findMaskBounds(item.mask);if(!bounds){item.status='ready';return}
+ const sx=item.width/item.previewW,sy=item.height/item.previewH,pad= Math.ceil(24*Math.max(sx,sy));
+ const x=Math.max(0,Math.floor(bounds.minX*sx)-pad),y=Math.max(0,Math.floor(bounds.minY*sy)-pad);
+ const right=Math.min(item.width,Math.ceil((bounds.maxX+1)*sx)+pad),bottom=Math.min(item.height,Math.ceil((bounds.maxY+1)*sy)+pad);
+ const w=right-x,h=bottom-y;
+ const source=document.createElement('canvas');source.width=w;source.height=h;source.getContext('2d').drawImage(item.img,x,y,w,h,0,0,w,h);
+ const maskPatch=document.createElement('canvas');maskPatch.width=w;maskPatch.height=h;
+ const mc=maskPatch.getContext('2d',{willReadFrequently:true});
+ const px=x/sx,py=y/sy,pw=w/sx,ph=h/sy;mc.drawImage(item.mask,px,py,pw,ph,0,0,w,h);
+ const md=mc.getImageData(0,0,w,h),mdt=md.data;
+ for(let i=0;i<mdt.length;i+=4){const a=mdt[i+3]>12?255:0;mdt[i]=a;mdt[i+1]=a;mdt[i+2]=a;mdt[i+3]=255}mc.putImageData(md,0,0);
+ let src=null,srcRgb=null,mask=null,dst=null,rgba=null;
+ try{
+  src=cv.imread(source);srcRgb=new cv.Mat();mask=cv.matFromImageData(mc.getImageData(0,0,w,h));dst=new cv.Mat();rgba=new cv.Mat();
+  cv.cvtColor(src,srcRgb,cv.COLOR_RGBA2RGB);
+  const gray=new cv.Mat();cv.cvtColor(mask,gray,cv.COLOR_RGBA2GRAY);mask.delete();
+  cv.inpaint(srcRgb,gray,dst,radius,cv.INPAINT_TELEA);gray.delete();
+  cv.cvtColor(dst,rgba,cv.COLOR_RGB2RGBA);
+  const result=document.createElement('canvas');result.width=w;result.height=h;cv.imshow(result,rgba);
+  const output=document.createElement('canvas');output.width=item.width;output.height=item.height;const oc=output.getContext('2d');oc.drawImage(item.img,0,0);oc.drawImage(result,x,y);
+  const selected=$('format').value;let mime=selected==='original'?(item.file.type==='image/png'?'image/png':item.file.type==='image/webp'?'image/webp':'image/jpeg'):selected;
+  const quality=mime==='image/jpeg'?.98:undefined;
+  item.outputBlob=await new Promise(res=>output.toBlob(res,mime,quality));
+  if(!item.outputBlob)throw new Error('Неуспешен експорт');
+  if(item.outputUrl)URL.revokeObjectURL(item.outputUrl);item.outputUrl=URL.createObjectURL(item.outputBlob);item.status='done';
+ }finally{[src,srcRgb,mask,dst,rgba].forEach(m=>{if(m&&m.delete)m.delete()})}
+ renderQueue();
+}
+async function processAll(){
+ const targets=queue.filter(x=>x.hasMask&&x.status!=='working');if(!targets.length){alert('Първо маркирай зоната поне на една снимка.');return}
+ $('process').disabled=true;
+ try{await loadCv();for(let i=0;i<targets.length;i++){await processItem(targets[i],i,targets.length);$('progress').style.width=((i+1)/targets.length*100)+'%'}$('progressText').textContent='Готово: '+targets.length+' снимки';}
+ catch(e){console.error(e);alert('Възникна проблем: '+e.message)}
+ finally{$('process').disabled=false;updateCounts()}
+}
+function downloadItem(item){
+ if(!item.outputBlob)return;const a=document.createElement('a');a.href=item.outputUrl;a.download=item.name.replace(/\.[^.]+$/,'')+'-clean'+(item.outputBlob.type==='image/png'?'.png':item.outputBlob.type==='image/webp'?'.webp':'.jpg');a.click()
+}
+async function downloadZip(){
+ const done=queue.filter(x=>x.outputBlob);if(!done.length)return;
+ if(!window.JSZip){alert('ZIP библиотеката не се зареди.');return}
+ const zip=new JSZip();done.forEach(item=>{const ext=item.outputBlob.type==='image/png'?'png':item.outputBlob.type==='image/webp'?'webp':'jpg';zip.file(item.name.replace(/\.[^.]+$/,'')+'-clean.'+ext,item.outputBlob)});
+ $('zip').disabled=true;$('progressText').textContent='Подготвям ZIP…';
+ try{const blob=await zip.generateAsync({type:'blob'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='photo-clean-results.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);$('progressText').textContent='ZIP файлът е готов'}
+ catch(e){alert('Не успях да създам ZIP: '+e.message)}finally{$('zip').disabled=false}
+}
+filesInput.addEventListener('change',e=>addFiles(e.target.files));
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+$('brush').addEventListener('input',e=>{brush=+e.target.value;$('brushVal').textContent=brush+' px'});
+$('radius').addEventListener('input',e=>{radius=+e.target.value;$('radiusVal').textContent=radius+' px'});
+$('undo').addEventListener('click',undo);$('erase').addEventListener('click',clearMask);$('process').addEventListener('click',processAll);$('zip').addEventListener('click',downloadZip);
+$('clear').addEventListener('click',()=>{queue.forEach(x=>{URL.revokeObjectURL(x.url);if(x.outputUrl)URL.revokeObjectURL(x.outputUrl)});queue=[];activeId=null;itemsEl.innerHTML='';box.innerHTML='<div class="empty"><b>Тук ще се появи снимката</b>Добави една или повече снимки, за да започнеш.</div>';$('activeName').textContent='Избери снимка от опашката';$('progress').style.width='0%';$('progressText').textContent='Изчакване';updateCounts()});
+box.addEventListener('pointerdown',startPaint);box.addEventListener('pointermove',movePaint);box.addEventListener('pointerup',endPaint);box.addEventListener('pointercancel',endPaint);
+updateCounts();
+})();
+</script>
+</body>
+</html>
