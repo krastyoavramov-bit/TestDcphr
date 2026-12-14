@@ -25,10 +25,10 @@ h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,48px);line-height:1.04;mar
 .progress{height:8px;background:#e7e0d3;border-radius:20px;overflow:hidden;margin-top:7px}
 .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#348b55,#80b76d);border-radius:20px;transition:width .45s ease}
 .room-shell{position:relative;border:8px solid #fffaf0;border-radius:20px;overflow:hidden;box-shadow:0 16px 42px #392d1e24;background:#d9cdb9}
-.room{position:relative;aspect-ratio:1/1;width:100%;max-width:1050px;margin:auto;overflow:hidden}
+.room{position:relative;aspect-ratio:1648/1024;width:100%;max-width:1500px;margin:auto;overflow:hidden}
 .room img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
 .room:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff70}
-.hotspot{position:absolute;z-index:2;border:2px solid transparent;background:transparent;border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;display:grid;place-items:center;padding:0}
+.hotspot{position:absolute;inset:0;width:100%;height:100%;z-index:2;border:2px solid transparent;background:transparent;border-radius:0;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;display:grid;place-items:center;padding:0}
 .hotspot:hover,.hotspot:focus-visible{outline:none;border-color:#fff;border-style:dashed;background:#ffffff22;box-shadow:0 0 0 3px #28794b88}
 .hotspot.found{border:3px solid #fff;background:#28794b26;box-shadow:0 0 0 3px #28794b;cursor:default}
 .check{display:none;width:clamp(27px,4vw,48px);height:clamp(27px,4vw,48px);border-radius:50%;background:#23844b;color:#fff;border:3px solid #fff;box-shadow:0 3px 12px #0005;font-size:clamp(16px,2.5vw,26px);font-weight:900;place-items:center;animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
@@ -76,15 +76,15 @@ h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,48px);line-height:1.04;mar
   </section>
   <section class="room-shell" aria-label="Интерактивна снимка на хол">
     <div class="room" id="room">
-      <img src="https://i.pinimg.com/736x/1a/e4/51/1ae451c5573beeca25560d74cae2b1e2.jpg" alt="Фотография на уютен хол с диван, кресло, килим, пердета, възглавници и стенни текстилни декорации">
-      <button class="hotspot" data-id="rug" style="left:18%;top:78%;width:62%;height:16%" aria-label="Открий предмета"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="curtains" style="left:84%;top:12%;width:12%;height:35%" aria-label="Открий предмета"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="pillows" style="left:44%;top:45%;width:25%;height:12%" aria-label="Открий предмета"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="throw" style="left:5%;top:55%;width:18%;height:25%" aria-label="Открий предмета"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="upholstery" style="left:35%;top:58%;width:40%;height:16%" aria-label="Открий предмета"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="runner" style="left:75%;top:78%;width:23%;height:19%" aria-label="Открий предмета"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="lampshade" style="left:84%;top:38%;width:12%;height:15%" aria-label="Открий предмета"><span class="check">✓</span></button>
-      <button class="hotspot" data-id="tapestry" style="left:32%;top:17%;width:28%;height:20%" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <img src="A4F157A1-CA0B-4F3E-BD84-5BBBB777C042.png" alt="Фотография на уютен хол с диван, кресло, килим, пердета, възглавници и стенни текстилни декорации">
+      <button class="hotspot" data-id="rug" style="clip-path:polygon(15% 89%,19% 78%,78% 77%,85% 95%,16% 97%)" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="curtains" style="clip-path:polygon(37% 3%,55% 3%,56% 64%,37% 64%)" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="pillows" style="clip-path:polygon(6% 43%,31% 41%,36% 57%,9% 59%)" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="throw" style="clip-path:polygon(0% 54%,18% 55%,33% 88%,29% 94%,15% 86%,0% 78%)" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="upholstery" style="clip-path:polygon(0% 48%,15% 48%,16% 91%,0% 90%)" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="runner" style="clip-path:polygon(43% 66%,61% 66%,61% 80%,43% 80%)" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="lampshade" style="clip-path:polygon(24% 24%,33% 24%,33% 43%,24% 43%)" aria-label="Открий предмета"><span class="check">✓</span></button>
+      <button class="hotspot" data-id="tapestry" style="clip-path:polygon(6% 7%,18% 7%,18% 40%,6% 40%)" aria-label="Открий предмета"><span class="check">✓</span></button>
       <div class="room-tip">Натиснете върху открития предмет</div>
     </div>
   </section>
@@ -111,8 +111,8 @@ const data={
  pillows:{name:"Декоративни възглавници",text:"Калъфките на възглавниците са от плат и могат да имат различни цветове, шарки и текстури."},
  throw:{name:"Текстилно покривало",text:"Покривалото е текстилна материя, поставена върху креслото. То предпазва мебелта и добавя цвят и текстура."},
  upholstery:{name:"Тапицерия",text:"Тапицерията е текстилното покритие на меката мебел. Тя предпазва дивана и определя неговия вид."},
- runner:{name:"Плетен пуф",text:"Пуфът е покрит с плетена или тъкана материя. Текстилът придава интересна повърхност и уют."},
- lampshade:{name:"Декоративна стенна плетка",text:"Плетената стенна декорация е изработена от текстилни нишки и служи за украса на дома."},
+ runner:{name:"Текстилна пътека за маса",text:"Текстилната пътека е декоративна ивица плат, поставена върху масата. Тя предпазва повърхността и украсява интериора."},
+ lampshade:{name:"Текстилен абажур",text:"Абажурът е покрит с текстилна материя, която омекотява светлината и създава уют."},
  tapestry:{name:"Стенен гоблен",text:"Гобленът е декоративно текстилно изделие, което се поставя на стената и внася цвят и орнаменти в интериора."}
 };
 const found=new Set();let soundOn=true,feedbackTimer;
