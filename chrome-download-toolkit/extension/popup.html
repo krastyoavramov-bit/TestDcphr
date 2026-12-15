@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT Download Toolkit</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="eyebrow">CHROME TOOLKIT · v0.2.3</div>
+    <h1>Download Toolkit</h1>
+    <p>Работи с онлайн страници и локални HTML каталози от компютъра.</p>
+  </header>
+  <main>
+    <div class="local-tools">
+      <button id="chooseHtml" class="primary">Отвори локален HTML</button>
+      <button id="chooseFolder" class="quiet">Избери папка</button>
+      <input id="htmlInput" type="file" accept=".html,.htm,text/html" hidden>
+      <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+    </div>
+    <div id="localPanel" class="local-panel" hidden>
+      <label for="localFiles">Локални HTML файлове</label>
+      <select id="localFiles"></select>
+      <button id="openLocal" class="open-local">Отвори избрания HTML</button>
+      <button id="scanLocal" class="primary">Сканирай локалния HTML за сваляне</button>
+      <p id="localInfo" class="note"></p>
+    </div>
+    <div class="toolbar">
+      <button id="scan" class="primary">Сканирай уеб страницата</button>
+      <button id="selectAll" class="quiet" disabled>Избери всички</button>
+    </div>
+    <div class="filters">
+      <label><input type="checkbox" id="imagesOnly" checked> Само изображения</label>
+      <span id="count">Няма открити файлове</span>
+    </div>
+    <div id="status" class="status" role="status">Избери локален HTML файл/папка или отвори уеб страница и я сканирай.</div>
+    <ul id="results" class="results"></ul>
+    <footer>
+      <button id="download" class="download" disabled>Свали избраните (0)</button>
+      <p class="note">Нищо не се сваля без твоето потвърждение. Файловете се записват в папка ChatGPT-Toolkit в Downloads.</p>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
