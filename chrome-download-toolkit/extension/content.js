@@ -36,4 +36,4 @@ globalThis.__krastyoToolkitScan = () => {
     ...item,
     label: item.label || new URL(item.url).pathname.split('/').pop() || 'Файл'
   }));
-}};
+};
