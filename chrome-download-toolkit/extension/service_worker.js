@@ -10,7 +10,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         const filename = buildFilename(item, url);
         const id = await chrome.downloads.download({
           url: url.href,
-          filename: `ChatGPT-Toolkit/${filename}`,
+          filename: `Krastyo-Toolkit/${filename}`,
           conflictAction: 'uniquify',
           saveAs: false
         });
