@@ -2,7 +2,7 @@
 <html lang="bg">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChatGPT Download Toolkit · Инсталация</title>
+<title>Krastyo Download Toolkit · Инсталация</title>
 <style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#20283d;background:#f5f6fa}
 *{box-sizing:border-box}body{margin:0;padding:36px 18px}.wrap{max-width:760px;margin:auto;background:#fff;border:1px solid #e3e7ef;border-radius:20px;padding:34px;box-shadow:0 18px 50px #20294f12}
@@ -14,7 +14,7 @@ a{color:#344b78}.small{font-size:12px;color:#7a8497}
 </style></head>
 <body><main class="wrap">
 <div class="tag">CHROME EXTENSION · VERSION 0.2.3</div>
-<h1>ChatGPT Download Toolkit</h1>
+<h1>Krastyo Download Toolkit</h1>
 <p>Инструмент за откриване и сваляне на изображения и файлове от отворена уеб страница, както и работа с локални HTML каталози.</p>
 <button class="btn" id="downloadBtn">⬇ Свали разширението</button>
 <p id="downloadStatus" class="small" role="status">Изтегля се готов ZIP архив с всички необходими файлове. Не е нужно да отваряш GitHub.</p>
@@ -33,7 +33,7 @@ a{color:#344b78}.small{font-size:12px;color:#7a8497}
 <li>Отвори уеб страница и натисни иконата на разширението.</li>
 <li>Натисни <b>Сканирай уеб страницата</b>.</li>
 <li>Маркирай желаните файлове и натисни <b>Свали избраните</b>.</li>
-<li>Файловете се записват в <code>Downloads/ChatGPT-Toolkit</code>.</li>
+<li>Файловете се записват в <code>Downloads/Krastyo-Toolkit</code>.</li>
 </ol>
 <div class="hint">За локален HTML каталог избери цялата папка, ако искаш да се заредят и изображенията, CSS файловете и другите ресурси до него. Нищо не се сваля без потвърждение.</div>
 <p><a href="https://github.com/krastyoavramov-bit/TestDcphr/blob/main/chrome-download-toolkit/README.md">Пълни инструкции и технически бележки</a></p>
@@ -72,7 +72,7 @@ document.getElementById('downloadBtn').addEventListener('click',async()=>{
    files.push({name:'chrome-download-toolkit/extension/'+name,data:new Uint8Array(await response.arrayBuffer())});
   }
   const blob=zipStore(files),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='chrome-download-toolkit.zip';document.body.appendChild(a);a.click();a.remove();
+  a.href=url;a.download='krastyo-download-toolkit.zip';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
   status.textContent='Готово! ZIP архивът е изтеглен. Разархивирай го и избери папката extension в Chrome.';
   button.textContent='⬇ Свали отново';
