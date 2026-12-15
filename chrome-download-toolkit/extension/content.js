@@ -1,4 +1,4 @@
-(() => {
+globalThis.__krastyoToolkitScan = () => {
   const urls = new Map();
   const add = (url, kind, label, preview = '') => {
     try {
@@ -36,4 +36,4 @@
     ...item,
     label: item.label || new URL(item.url).pathname.split('/').pop() || 'Файл'
   }));
-})();
+}};
