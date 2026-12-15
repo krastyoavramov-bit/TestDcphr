@@ -6,24 +6,26 @@
 <style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#20283d;background:#f5f6fa}
 *{box-sizing:border-box}body{margin:0;padding:36px 18px}.wrap{max-width:760px;margin:auto;background:#fff;border:1px solid #e3e7ef;border-radius:20px;padding:34px;box-shadow:0 18px 50px #20294f12}
-.tag{color:#536b9a;font-size:12px;font-weight:800;letter-spacing:1.5px}h1{font-size:32px;margin:10px 0}p,li{line-height:1.7;color:#526078}.btn{display:inline-block;background:#293b68;color:white;text-decoration:none;padding:13px 18px;border-radius:10px;font-weight:700;margin:14px 0}
-code{background:#eef1f7;padding:3px 6px;border-radius:5px;color:#293b68}h2{margin-top:30px;font-size:20px}li{padding-left:4px}.hint{background:#f0f4fb;border-left:4px solid #536b9a;padding:12px 16px;border-radius:8px;margin-top:18px}
-a{color:#344b78}
+.tag{color:#536b9a;font-size:12px;font-weight:800;letter-spacing:1.5px}h1{font-size:32px;margin:10px 0}p,li{line-height:1.7;color:#526078}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#1f7a5a;color:white;text-decoration:none;padding:15px 20px;border-radius:11px;font-weight:800;margin:14px 0;border:0;cursor:pointer;font-size:15px}
+.btn.secondary{background:#293b68;font-size:13px;padding:12px 16px}
+.btn:disabled{opacity:.6;cursor:wait}code{background:#eef1f7;padding:3px 6px;border-radius:5px;color:#293b68}h2{margin-top:30px;font-size:20px}li{padding-left:4px}.hint{background:#f0f4fb;border-left:4px solid #536b9a;padding:12px 16px;border-radius:8px;margin-top:18px}
+a{color:#344b78}.small{font-size:12px;color:#7a8497}
 </style></head>
 <body><main class="wrap">
 <div class="tag">CHROME EXTENSION · VERSION 0.2.3</div>
 <h1>ChatGPT Download Toolkit</h1>
 <p>Инструмент за откриване и сваляне на изображения и файлове от отворена уеб страница, както и работа с локални HTML каталози.</p>
-<a class="btn" href="https://github.com/krastyoavramov-bit/TestDcphr/tree/main/chrome-download-toolkit">Отвори файловете на разширението</a>
+<button class="btn" id="downloadBtn">⬇ Свали разширението</button>
+<p id="downloadStatus" class="small" role="status">Изтегля се готов ZIP архив с всички необходими файлове. Не е нужно да отваряш GitHub.</p>
 <h2>Инсталация в Google Chrome</h2>
 <ol>
-<li>Отвори файловете на разширението чрез бутона по-горе.</li>
-<li>В GitHub натисни зеления бутон <b>Code</b>, след това <b>Download ZIP</b>.</li>
-<li>Разархивирай сваления архив в постоянна папка.</li>
+<li>Натисни бутона <b>„Свали разширението“</b> по-горе.</li>
+<li>Изчакай ZIP файлът да се изтегли и го разархивирай.</li>
 <li>В Chrome отвори <code>chrome://extensions</code>.</li>
 <li>Включи <b>Developer mode / Режим за програмисти</b>.</li>
 <li>Натисни <b>Load unpacked / Зареждане на неопаковано разширение</b>.</li>
-<li>Избери папката <code>chrome-download-toolkit/extension</code>. В нея трябва да виждаш файла <code>manifest.json</code>.</li>
+<li>Отвори разархивираната папка <code>chrome-download-toolkit</code> и избери подпапката <code>extension</code>. В нея трябва да виждаш <code>manifest.json</code>.</li>
 <li>Готово! По желание закачи иконата от менюто Extensions.</li>
 </ol>
 <h2>Как се използва</h2>
@@ -33,6 +35,49 @@ a{color:#344b78}
 <li>Маркирай желаните файлове и натисни <b>Свали избраните</b>.</li>
 <li>Файловете се записват в <code>Downloads/ChatGPT-Toolkit</code>.</li>
 </ol>
-<div class="hint">За локален HTML каталог избери целия каталог, ако искаш да се заредят и изображенията, CSS файловете и другите ресурси до него. Нищо не се сваля без потвърждение.</div>
-<p><a href="https://github.com/krastyoavramov-bit/TestDcphr/blob/main/chrome-download-toolkit/README.md">Пълни инструкции и ограничения</a></p>
-</main></body></html>
+<div class="hint">За локален HTML каталог избери цялата папка, ако искаш да се заредят и изображенията, CSS файловете и другите ресурси до него. Нищо не се сваля без потвърждение.</div>
+<p><a href="https://github.com/krastyoavramov-bit/TestDcphr/blob/main/chrome-download-toolkit/README.md">Пълни инструкции и технически бележки</a></p>
+</main>
+<script>
+const BASE='https://raw.githubusercontent.com/krastyoavramov-bit/TestDcphr/main/chrome-download-toolkit/extension/';
+const FILES=['manifest.json','content.js','service_worker.js','popup.html','popup.css','popup.js'];
+const encoder=new TextEncoder();
+const crcTable=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;})();
+function crc32(data){let c=0xffffffff;for(const b of data)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+function u16(v){return [v&255,(v>>>8)&255];}
+function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+function concat(parts){const size=parts.reduce((s,p)=>s+p.length,0);const out=new Uint8Array(size);let offset=0;for(const p of parts){out.set(p,offset);offset+=p.length;}return out;}
+function zipStore(files){
+ let offset=0;const local=[],central=[];
+ for(const file of files){
+  const name=encoder.encode(file.name),data=file.data,crc=crc32(data);
+  const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...name]);
+  local.push(lh,data);
+  const ch=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...name]);
+  central.push(ch);offset+=lh.length+data.length;
+ }
+ const centralBytes=concat(central),localBytes=concat(local);
+ const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(centralBytes.length),...u32(localBytes.length),...u16(0)]);
+ return new Blob([localBytes,centralBytes,end],{type:'application/zip'});
+}
+document.getElementById('downloadBtn').addEventListener('click',async()=>{
+ const button=document.getElementById('downloadBtn'),status=document.getElementById('downloadStatus');
+ button.disabled=true;button.textContent='Подготвям ZIP файла…';
+ try{
+  const files=[];
+  for(const name of FILES){
+   status.textContent='Изтеглям файл '+(files.length+1)+' от '+FILES.length+': '+name;
+   const response=await fetch(BASE+name);
+   if(!response.ok)throw new Error('Неуспешно зареждане на '+name+' (HTTP '+response.status+').');
+   files.push({name:'chrome-download-toolkit/extension/'+name,data:new Uint8Array(await response.arrayBuffer())});
+  }
+  const blob=zipStore(files),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='chrome-download-toolkit.zip';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  status.textContent='Готово! ZIP архивът е изтеглен. Разархивирай го и избери папката extension в Chrome.';
+  button.textContent='⬇ Свали отново';
+ }catch(error){status.textContent='Не успях да подготвя архива: '+error.message+' Провери интернет връзката и опитай отново.';button.textContent='Опитай отново';}
+ finally{button.disabled=false;}
+});
+</script>
+</body></html>
