@@ -40,6 +40,7 @@ a{color:#344b78}.small{font-size:12px;color:#7a8497}
 </main>
 <script>
 const BASE='https://raw.githubusercontent.com/krastyoavramov-bit/TestDcphr/main/chrome-download-toolkit/extension/';
+const VERSION='0.2.4';
 const FILES=['manifest.json','content.js','service_worker.js','popup.html','popup.css','popup.js'];
 const encoder=new TextEncoder();
 const crcTable=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;})();
@@ -67,7 +68,7 @@ document.getElementById('downloadBtn').addEventListener('click',async()=>{
   const files=[];
   for(const name of FILES){
    status.textContent='Изтеглям файл '+(files.length+1)+' от '+FILES.length+': '+name;
-   const response=await fetch(BASE+name);
+   const response=await fetch(BASE+name+'?v='+VERSION+'&cache='+encodeURIComponent(name),{cache:'no-store'});
    if(!response.ok)throw new Error('Неуспешно зареждане на '+name+' (HTTP '+response.status+').');
    files.push({name:'chrome-download-toolkit/extension/'+name,data:new Uint8Array(await response.arrayBuffer())});
   }
