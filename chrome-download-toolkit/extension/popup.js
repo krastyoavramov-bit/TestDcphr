@@ -192,10 +192,14 @@ async function scanPage() {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab?.id || !/^https?:/.test(tab.url || '')) throw new Error('Тази страница не позволява сканиране. Отвори обикновен уебсайт.');
-    const injection = await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
+    const injection = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: () => typeof globalThis.__krastyoToolkitScan === 'function' ? globalThis.__krastyoToolkitScan() : []
+    });
     discovered = injection?.[0]?.result || [];
     renderResults();
-    setStatus(discovered.length ? 'Провери списъка и маркирай файловете, които искаш да свалиш.' : 'Не открих директни изображения или файлови линкове.');
+    setStatus(discovered.length ? 'Провери списъка и маркирай файловете, които искаш да свалиш.' : 'Сканирането приключи, но не открих директни изображения или файлови линкове.');
   } catch (error) {
     setStatus(error.message || 'Неуспешно сканиране.');
   }
@@ -260,7 +264,7 @@ async function downloadSelected() {
   const selectedIndexes = [...resultsList.querySelectorAll('input[type="checkbox"]:checked')].map(box => Number(box.dataset.index));
   const selected = selectedIndexes.map(index => visible[index]).filter(Boolean);
   if (!selected.length) return;
-  const confirmed = confirm(`Ще бъдат изпратени ${selected.length} файла за изтегляне в Downloads/ChatGPT-Toolkit. Продължаваме ли?`);
+  const confirmed = confirm(`Ще бъдат изпратени ${selected.length} файла за изтегляне в Downloads/Krastyo-Toolkit. Продължаваме ли?`);
   if (!confirmed) return;
   downloadButton.disabled = true;
   setStatus(`Изпращам ${selected.length} файла към Chrome Downloads…`);
@@ -321,7 +325,7 @@ async function downloadSelected() {
       const ok = results.filter(result => result.ok).length;
       const failures = results.filter(result => !result.ok);
       const details = failures.slice(0, 3).map(result => `${result.filename || result.url}: ${result.error}`).join(' | ');
-      setStatus(`Готово: ${ok} успешно, ${failures.length} неуспешни.${details ? ' Причина: ' + details : ' Провери Downloads/ChatGPT-Toolkit.'}`);
+      setStatus(`Готово: ${ok} успешно, ${failures.length} неуспешни.${details ? ' Причина: ' + details : ' Провери Downloads/Krastyo-Toolkit.'}`);
       downloadButton.disabled = false;
     });
   } catch (error) {
