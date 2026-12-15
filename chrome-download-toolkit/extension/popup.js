@@ -84,7 +84,7 @@ function getObjectUrl(file) {
 }
 
 function resolveLocalReference(reference, htmlPath) {
-  if (!reference || /^(?:[a-z]+:|\\/\\/|#|data:|blob:)/i.test(reference)) return null;
+  if (!reference || /^(?:[a-z]+:|\/\/|#|data:|blob:)/i.test(reference)) return null;
   const clean = decodeURIComponent(reference.split('#')[0].split('?')[0]);
   const base = htmlPath.includes('/') ? htmlPath.slice(0, htmlPath.lastIndexOf('/') + 1) : '';
   const normalized = normalizeRelativePath(clean.startsWith('/') ? clean.slice(1) : base + clean);
@@ -93,7 +93,7 @@ function resolveLocalReference(reference, htmlPath) {
 }
 
 function rewriteCssUrls(css, htmlPath) {
-  return css.replace(/url\\(\\s*(['"]?)([^'")]+)\\1\\s*\\)/gi, (whole, quote, ref) => {
+  return css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gi, (whole, quote, ref) => {
     const localUrl = resolveLocalReference(ref.trim(), htmlPath);
     return localUrl ? `url("${localUrl}")` : whole;
   });
@@ -117,7 +117,7 @@ function openSelectedLocalHtml() {
             else if (name === 'href' && !/^(?:https?:|mailto:|tel:|#)/i.test(attribute.value)) element.removeAttribute('href');
           } else if (name === 'srcset') {
             const rewritten = attribute.value.split(',').map(part => {
-              const bits = part.trim().split(/\\s+/);
+              const bits = part.trim().split(/\s+/);
               const localUrl = resolveLocalReference(bits[0], entry.path);
               if (localUrl) bits[0] = localUrl;
               return bits.join(' ');
@@ -155,11 +155,11 @@ function scanSelectedLocalHtml() {
         if (!raw) return;
         const ref = raw.trim().replace(/^['"]|['"]$/g, '');
         if (!ref || /^(?:data:|blob:|javascript:|mailto:|tel:|#)/i.test(ref)) return;
-        if (/^https?:\\/\\//i.test(ref)) {
+        if (/^https?:\/\//i.test(ref)) {
           if (!found.has(ref)) found.set(ref, { url: ref, label: label || ref.split('/').pop().split(/[?#]/)[0] || 'Файл', kind });
           return;
         }
-        if (/^(?:[a-z]+:|\\/\\/)/i.test(ref)) return;
+        if (/^(?:[a-z]+:|\/\/)/i.test(ref)) return;
         const file = localFileMap.get(normalizeRelativePath((entry.path.includes('/') ? entry.path.slice(0, entry.path.lastIndexOf('/') + 1) : '') + ref.split('#')[0].split('?')[0]));
         if (file && !found.has(file)) found.set(file, { url: '', file, label: label || file.name, kind, local: true });
       };
@@ -169,12 +169,12 @@ function scanSelectedLocalHtml() {
         const kind = /^(A|LINK)$/.test(el.tagName) ? 'file' : 'image';
         addReference(val, kind, el.getAttribute('alt') || el.getAttribute('download') || '');
       });
-      doc.querySelectorAll('[srcset]').forEach(el => el.getAttribute('srcset').split(',').forEach(part => addReference(part.trim().split(/\\s+/)[0], 'image')));
+      doc.querySelectorAll('[srcset]').forEach(el => el.getAttribute('srcset').split(',').forEach(part => addReference(part.trim().split(/\s+/)[0], 'image')));
       doc.querySelectorAll('[data-src],[data-original]').forEach(el => addReference(el.getAttribute('data-src') || el.getAttribute('data-original'), 'image'));
       const cssTexts = [...doc.querySelectorAll('style')].map(el => el.textContent || '');
       doc.querySelectorAll('[style]').forEach(el => cssTexts.push(el.getAttribute('style') || ''));
       for (const css of cssTexts) {
-        for (const match of css.matchAll(/url\\(\\s*['"]?([^'")]+)['"]?\\s*\\)/gi)) addReference(match[1], 'image');
+        for (const match of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)) addReference(match[1], 'image');
       }
       discovered = [...found.values()];
       renderResults();
