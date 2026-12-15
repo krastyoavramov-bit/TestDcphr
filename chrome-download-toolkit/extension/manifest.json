@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Download Toolkit",
+  "version": "0.2.2",
+  "description": "Сканира уеб страници и отваря локални HTML каталози с ресурси от избрани папки.",
+  "permissions": ["activeTab", "scripting", "downloads", "storage"],
+  "action": {
+    "default_title": "ChatGPT Download Toolkit",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "service_worker.js"
+  }
+}
