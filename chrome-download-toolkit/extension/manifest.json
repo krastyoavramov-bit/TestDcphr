@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Krastyo Download Toolkit",
-  "version": "0.2.2",
+  "version": "0.2.4",
   "description": "Сканира уеб страници и отваря локални HTML каталози с ресурси от избрани папки.",
   "permissions": ["activeTab", "scripting", "downloads", "storage"],
   "action": {
